@@ -8,9 +8,9 @@ Given an elliptic curve $E$ and a point $P$ of exact order $N$, the algorithm co
 
 ## Research contributions
 
-Runsen WANG initiated the project by asking OpenAI's GPT-6.2 Astra to investigate a problem about isogenies. Astra developed the algorithm, drafted the proof, and produced the implementation and computational tests. The repository includes a checker that compares the results with termwise evaluation and direct Vélu computations.
+The initial prompt asked OpenAI’s GPT-6.2 Astra to explore a problem involving elliptic curve isogenies. Astra developed the algorithm, drafted the proof, and wrote the code and tests. The repository includes a checker that compares the results with termwise evaluation and direct Vélu computations.
 
-**工作说明。** 王润森发起了这项研究，请 GPT-6.2 Astra 探索一个关于椭圆曲线同源的问题。Astra 给出了算法和证明初稿，并编写了实现与计算测试。仓库中的验证程序可将结果与逐项求和及直接使用 Vélu 公式得到的结果进行核对。
+**工作说明。** 最初给 GPT-6.2 Astra 的任务是探索一个与椭圆曲线同源有关的问题。Astra 给出了算法，起草了证明，并编写了代码和测试。仓库中的验证程序可将结果与逐项求和及直接使用 Vélu 公式得到的结果进行核对。
 
 ## Run a complete pointed step
 
@@ -61,9 +61,3 @@ python bench_native.py measurements/native512_fixtures.txt --repeat 5
 ## Paper source
 
 Compile `paper/radical_step.tex` with pdfLaTeX from the `paper` directory. The note uses the selected-root conventions of Decru 2026/2595.
-
-## Author and contact
-
-Runsen WANG (王润森), master's student in Computer Science and Technology  
-School of Information Science and Technology, ShanghaiTech University  
-[wangrs2025@shanghaitech.edu.cn](mailto:wangrs2025@shanghaitech.edu.cn)
