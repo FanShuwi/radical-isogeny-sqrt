@@ -1,14 +1,10 @@
 # Square-root evaluation of a radical isogeny step
 
-**Runsen WANG (王润森)**  
-Master's student in Computer Science and Technology, School of Information Science and Technology, ShanghaiTech University  
-[wangrs2025@shanghaitech.edu.cn](mailto:wangrs2025@shanghaitech.edu.cn)
-
-[Read the research note (PDF)](radical-isogeny-sqrt.pdf) · [Run a worked example](radical_step_usage.md) · [Benchmark data](measurements/pointed_native_measurements.jsonl)
-
 Given an elliptic curve $E$ and a point $P$ of exact order $N$, the algorithm computes the quotient $E'=E/\langle P\rangle$ and the next kernel generator $P'$ selected by an $N$th root. The dual isogeny sends $P'$ back to $P$, so the output pair can be used for the next step. By evaluating Decru's five sums of prefix products in blocks, one step takes one root extraction and $\widetilde O(\sqrt N)$ additional field operations, including input-dependent preprocessing. The note gives the field assumptions and proof. The Python implementation handles odd prime fields when the chosen root lies in the base field.
 
 **中文摘要。** 给定椭圆曲线 $E$ 和恰好 $N$ 阶的点 $P$，选定一个 $N$ 次根，算法便可算出商曲线 $E'$ 和该分支对应的下一步核生成元 $P'$。输出的曲线与点可以直接用于下一步。算法对 Decru 公式中的五个前缀积之和分块求值，将一次开根以外的域运算降至 $\widetilde O(\sqrt N)$，其中已计入依赖输入的预处理。
+
+[Read the research note (PDF)](radical-isogeny-sqrt.pdf) · [Run a worked example](radical_step_usage.md) · [Benchmark data](measurements/pointed_native_measurements.jsonl)
 
 ## Research contributions
 
@@ -65,3 +61,9 @@ python bench_native.py measurements/native512_fixtures.txt --repeat 5
 ## Paper source
 
 Compile `paper/radical_step.tex` with pdfLaTeX from the `paper` directory. The note uses the selected-root conventions of Decru 2026/2595.
+
+## Author and contact
+
+Runsen WANG (王润森), master's student in Computer Science and Technology  
+School of Information Science and Technology, ShanghaiTech University  
+[wangrs2025@shanghaitech.edu.cn](mailto:wangrs2025@shanghaitech.edu.cn)
