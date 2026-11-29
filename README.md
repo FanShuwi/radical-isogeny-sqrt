@@ -1,0 +1,67 @@
+# Square-root evaluation of a radical isogeny step
+
+**Runsen WANG (王润森)**  
+Master's student in Computer Science and Technology, School of Information Science and Technology, ShanghaiTech University  
+[wangrs2025@shanghaitech.edu.cn](mailto:wangrs2025@shanghaitech.edu.cn)
+
+[Read the research note (PDF)](radical-isogeny-sqrt.pdf) · [Run a worked example](radical_step_usage.md) · [Benchmark data](measurements/pointed_native_measurements.jsonl)
+
+Given an elliptic curve $E$ and a point $P$ of exact order $N$, the algorithm computes the quotient $E'=E/\langle P\rangle$ and the next kernel generator $P'$ selected by an $N$th root. The dual isogeny sends $P'$ back to $P$, so the output pair can be used for the next step. By evaluating Decru's five sums of prefix products in blocks, one step takes one root extraction and $\widetilde O(\sqrt N)$ additional field operations, including input-dependent preprocessing. The note gives the field assumptions and proof. The Python implementation handles odd prime fields when the chosen root lies in the base field.
+
+**中文摘要。** 给定椭圆曲线 $E$ 和恰好 $N$ 阶的点 $P$，选定一个 $N$ 次根，算法便可算出商曲线 $E'$ 和该分支对应的下一步核生成元 $P'$。输出的曲线与点可以直接用于下一步。算法对 Decru 公式中的五个前缀积之和分块求值，将一次开根以外的域运算降至 $\widetilde O(\sqrt N)$，其中已计入依赖输入的预处理。
+
+## Research contributions
+
+Runsen WANG initiated the project by asking OpenAI's GPT-6.2 Astra to investigate a problem about isogenies. Astra developed the algorithm, drafted the proof, and produced the implementation and computational tests. The repository includes a checker that compares the results with termwise evaluation and direct Vélu computations.
+
+**工作说明。** 王润森发起了这项研究，请 GPT-6.2 Astra 探索一个关于椭圆曲线同源的问题。Astra 给出了算法和证明初稿，并编写了实现与计算测试。仓库中的验证程序可将结果与逐项求和及直接使用 Vélu 公式得到的结果进行核对。
+
+## Run a complete pointed step
+
+The Python entry point outputs the normalized quotient coefficients, the distinguished point, the next Tate parameters and the coordinate change. It works over an odd prime field with a root in that field. See [the usage examples](radical_step_usage.md) for branch selection and iteration.
+
+```sh
+python -m pip install python-flint==0.9.0
+python radical_step.py 2907043 2494072 2881900 47
+python radical_step.py --self-test
+```
+
+## Verify the formulas
+
+The independent checker uses the Python standard library. Its polynomial arithmetic uses schoolbook multiplication. It evaluates the five sums by both termwise summation and a balanced rational sum followed by a polynomial remainder tree. Direct Vélu sums provide a second construction of the output points.
+
+```sh
+python radical_verify.py
+python radical_verify.py --degrees 509 1009 1024 --curves 1
+python radical_verify.py --degrees 4 --curves 3
+```
+
+The first two runs span 55 supersingular pointed curves. The last run adds three more at the degree-4 boundary. Each invocation also executes the same two all-branch ordinary-curve fixtures. The ordinary cases are counted once in the note.
+
+## Reproduce the native comparison in the note
+
+Install the GMP/GMP C++ and FLINT development headers and libraries. The fast block implementation uses the FLINT 3.6.0 precomputed subproduct-tree interface. The recorded environment used GCC 14.2 and GMP 6.3. Run these commands from this directory.
+
+```sh
+g++ -O3 -std=c++17 -DCOMPARE_BLOCKED radical_projective.cpp -lflint -lgmpxx -lgmp -o radical_pointed_paired
+taskset -c 3 ./radical_pointed_paired 5 < measurements/csidh512_fixtures.txt
+taskset -c 3 ./radical_pointed_paired 5 < measurements/native512_fixtures.txt
+```
+
+On machines with a different CPU affinity mask, choose an available core. Fixture columns are N, p, b, c. The paired program implements Decru 2026/2661 Algorithms 1 and 2 on odd-order inputs and the blocked algorithm on the same inputs. Both compute one root and convert their projective or moment outputs to the same seven field elements b′, c′, r, t, u, s, α. Their affine distinguished point is (r,t). The driver checks the common output in each repetition, alternates the timed order, and prints each timing and the common output. The medians, individual times, inputs and outputs for all 14 fixtures are preserved in `measurements/pointed_native_measurements.jsonl`. Timings depend on machine and build.
+
+## Additional scalar comparison
+
+A separate native comparison isolates the radicand, last prefix and five raw moments. Its linear comparator uses a direct x-coordinate recurrence, half-kernel symmetry and batched inversions. These auxiliary results are preserved in the other two JSONL files.
+
+```sh
+g++ -O3 -std=c++17 radical_linear.cpp -lgmpxx -lgmp -o radical_linear
+g++ -O3 -std=c++17 radical_block.cpp -lflint -lgmpxx -lgmp -o radical_block
+python bench_native.py measurements/native512_fixtures.txt --repeat 5
+./radical_linear 11 < measurements/csidh512_fixtures.txt
+./radical_block 11 < measurements/csidh512_fixtures.txt
+```
+
+## Paper source
+
+Compile `paper/radical_step.tex` with pdfLaTeX from the `paper` directory. The note uses the selected-root conventions of Decru 2026/2595.
