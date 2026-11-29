@@ -1,0 +1,5 @@
+N=509  p=[2072647]  block widths=[1, 2, 3, 22]
+N=1009  p=[20361619]  block widths=[1, 2, 3, 31]
+N=1024  p=[109051903]  block widths=[1, 2, 3, 32]
+PASS: 3 curves, 16 degree/field/width/root tests, 6591 interior block evaluations per moment, 108 at the largest (sqrt-scale) widths.
+PASS: two ordinary fixtures, all 12 radical branches equal the independently computed distinguished cosets.
