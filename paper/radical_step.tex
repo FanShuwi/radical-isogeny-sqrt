@@ -18,7 +18,7 @@
 \thispagestyle{plain}
 {\small\color{inkblue}\bfseries Research note \enspace / \enspace 26 November 2026}\par
 {\LARGE\bfseries Square-root evaluation of a radical isogeny step\par}
-{\normalsize Runsen WANG\footnote{\href{mailto:wangrs2025@shanghaitech.edu.cn}{\texttt{wangrs2025@shanghaitech.edu.cn}}}}\par
+{\normalsize Runsen WANG\footnote{Master's student in Computer Science and Technology. \href{mailto:wangrs2025@shanghaitech.edu.cn}{\texttt{wangrs2025@shanghaitech.edu.cn}}}}\par
 {\small School of Information Science and Technology, ShanghaiTech University}\par
 \vspace{3pt}
 The output of a radical step is a quotient elliptic curve together with a point that generates the next kernel. Decru expresses the coordinates of this distinguished point using five sums of prefix products. We give a deterministic algorithm, conditional only on the indicated root extraction, that evaluates all five sums in softly square-root time in the order of the input point. The main identity compresses an arbitrarily long product of translated coordinates into a single chord quotient.
@@ -42,7 +42,7 @@ For \(e=(e_0,\ldots,e_r)\) from
 \]
 define \(M_e=\sum_{i=1}^{N-2-r}\prod_{t=0}^r h_{i+t}^{e_t}\), taking an empty sum as zero. By Decru [1, Thm.~3.1 and Prop.~3.2], the five \(M_e\), the last value \(h_{N-2}\), and the input scalars determine the desired output in constant work. We accelerate this evaluation; the correspondence between the chosen root and the distinguished point is Decru's theorem.
 
-{\small\textbf{Research contributions.} Runsen WANG initiated the project by asking OpenAI's GPT-6.2 Astra to investigate a problem about isogenies. Astra developed the algorithm, drafted the proof, and produced the implementation and computational tests.}\par
+{\small\textbf{Research contributions.} The initial prompt asked OpenAI's GPT-6.2 Astra to explore a problem involving elliptic curve isogenies. Astra developed the algorithm, drafted the proof, and wrote the code and tests.}\par
 
 \newpage
 \sect{1. A chord represents an entire window}
