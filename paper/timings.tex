@@ -1,0 +1,21 @@
+\sect{6. End-to-end native timings}
+Both native implementations start with the same pointed Tate input. They compute one radical and return the next Tate coefficients, the coordinate change and the chosen root. The linear baseline implements Decru's projective Algorithms 1--2 [2] in GMP, including reflection. The blocked implementation uses GMP and FLINT 3.6.0 for fast polynomial evaluation. Both include curve-dependent preprocessing and affine normalization. For each input we alternated execution order on one pinned Intel Xeon Platinum 8573C core. The table reports medians over five runs per method. The seven output field elements matched in every pair of runs.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Field and order \(N\) & Linear (ms) & Blocked (ms) & Linear/blocked\\
+\midrule
+CSIDH-512,\enspace 199 & 0.425 & 4.478 & 0.09\\
+CSIDH-512,\enspace 373 & 0.714 & 4.829 & 0.15\\
+CSIDH-512,\enspace 587 & 1.106 & 6.576 & 0.17\\
+\midrule
+512-bit,\enspace 131\,101 & 223.5 & 264.0 & 0.85\\
+512-bit,\enspace 196\,613 & 317.6 & 335.4 & 0.95\\
+512-bit,\enspace 262\,147 & 445.0 & 405.3 & 1.10\\
+512-bit,\enspace 524\,309 & 906.7 & 651.5 & 1.39\\
+512-bit,\enspace 1\,048\,583 & 1822.8 & 1007.4 & 1.81\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three rows use the original CSIDH-512 prime (511 bits) and three actual degrees [7]. Large-order rows use separate 512-bit primes chosen to admit the requested torsion. In this series the first measured win occurs at \(N=262147\) and grows to \(1.81\times\) at \(N=1048583\). The three CSIDH-512 rows favor the linear method. The archive includes all 14 inputs and per-run timings. These are single-step measurements.
