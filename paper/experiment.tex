@@ -1,0 +1,40 @@
+\sect{4. Exact verification}
+The accompanying checker evaluates the moments in two ways. The reference walks through the multiples of \(P\) and forms the defining sums. The blocked checker builds the five rational functions, combines fractions in balanced trees, and evaluates them using polynomial remainder trees. It uses schoolbook polynomial arithmetic to make the identities easy to inspect. The timed implementation uses FLINT.
+
+For a geometric check, construct a point \(T\) with \([N]T=P\) as an independent witness. Computing \(\varphi(T)\) by the original V\'elu summation gives a valid distinguished point because \(\widehat\varphi\varphi=[N]\). The accelerated routine receives only the Tate input and the chosen radical. The checker compares both output coordinates. Where several roots are available it compares the branches with independently computed distinguished points as a set.
+\begin{itemize}
+\item 55 supersingular pointed-curve fixtures over prime fields, with degrees from 5 to 1024, passed 230 combinations of field, degree, block width and root. Each of the five moment sums exercised 9,925 interior block evaluations across these configurations.
+\item Three additional degree-4 fixtures checked the two root choices at the small-degree boundary. Two ordinary curves over \(\F_{131}\) and \(\F_{337}\) checked all five and all seven branches, respectively. These sets agreed with direct V\'elu images.
+\end{itemize}
+
+One reproducible example has \(p=44179,\ N=47,\ b=28208,\ c=14980\). The reciprocal \(1/(b^2U_{N-2})\) equals \(10012\), giving \(\beta=42523\). In the pattern order on page 1 the moment vector is
+\[
+             (1729,25657,34280,6021,6629),\qquad h_{N-2}=40207.
+\]
+\noindent Both checks give \(P'=(3989,12072)\) on the normalized quotient. A second example over \(\F_{2907043}\) checks two consecutive degree-47 steps. A witness of order \(47^3\) supplies independent V\'elu images at both stages. The updated Tate parameters, both point coordinates and all five quotient coefficients agree at each stage.
+
+\sect{5. Algorithms used for comparison}
+Bernstein, De Feo, Leroux and Smith [3] compute the unpointed quotient and evaluate the isogeny on supplied points in softly square-root time. A supplied lift \(T\) with \([N]T=P\) makes \(\varphi(T)\) available by that algorithm; the lift then determines the branch. The radical problem starts with \((E,P)\) and specifies the branch by a root. Decru's Tate implementation [2] costs approximately \(10N\) multiplications and one exponentiation in its operation-count model. Robert explicitly asks about radical square-root V\'elu formulas [4, slide 37]. His later slides give linear-cost theta-model steps for certain degrees [4, slide 28 of the Leuven talk].
+
+Baby-step/giant-step processing of products and recurrences has antecedents for additive and multiplicative shifts [6]. The chord quotients are standard elliptic arithmetic; a closely related expression occurs in Robert's cubical-arithmetic slides. The algorithmic claim here concerns the five complete root-dependent sums, with cross-block terms, and hence the distinguished output on an elliptic curve. A targeted literature search through 26 November 2026 located no earlier algorithm with this combination of inputs, output and arithmetic bound. Priority remains subject to independent review.
+
+\newpage
+\input{timings}
+\vfill
+\sect{References}
+{\small\setlength{\parskip}{3pt}
+[1] T.~Decru. \href{https://eprint.iacr.org/2026/2595}{Getting to the right root: radical isogenies of every degree}. IACR ePrint 2026/2595. Theorem 3.1, Proposition 3.2.
+
+[2] T.~Decru. \href{https://eprint.iacr.org/2026/2661}{Radical isogenies on every model}. IACR ePrint 2026/2661. Theorem 2.2 and Algorithms 1--2. See also his \href{https://eprint.iacr.org/2024/878}{CRYPTO 2024 paper}.
+
+[3] D.~J.~Bernstein, L.~De Feo, A.~Leroux and B.~Smith. \href{https://velusqrt.isogeny.org/velusqrt-20200616.pdf}{Faster computation of isogenies of large prime degree}. ANTS XIV, 2020.
+
+[4] D.~Robert. \href{https://www.math.u-bordeaux.fr/~damienrobert/pro/publications/slides/2025-02-Cubical.pdf}{Cubical arithmetic on abelian varieties: introduction and applications}. Slide 37. See also \href{https://www.math.u-bordeaux.fr/~damienrobert/pro/publications/slides/2025-09-CubicalIntro.pdf}{Leuven Isogeny Days, September 2025}, slides 20 and 28.
+
+[5] R.~Shipsey and C.~Swart. \href{https://eprint.iacr.org/2008/444}{Elliptic divisibility sequences and the elliptic curve discrete logarithm problem}. See also the division-polynomial identity (D1) in [1].
+
+[6] A.~Bostan, P.~Gaudry and \'E.~Schost. \href{https://doi.org/10.1137/S0097539704443793}{Linear recurrences with polynomial coefficients}. SIAM J.~Comput. See also A.~Bostan and S.~Yurkevich, \href{https://arxiv.org/abs/2012.08656}{Fast computation of the \(N\)-th term of a \(q\)-holonomic sequence and applications}.
+
+[7] W.~Castryck, T.~Lange, C.~Martindale, L.~Panny and J.~Renes. \href{https://eprint.iacr.org/2018/383}{CSIDH: An efficient post-quantum commutative group action}. ASIACRYPT 2018, Sec.~8.1.
+}
+

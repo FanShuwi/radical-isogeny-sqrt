@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=22mm,bottom=23mm,left=24mm,right=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype,enumitem,xcolor,hyperref,fancyhdr}
+\definecolor{inkblue}{HTML}{14536C}
+\hypersetup{colorlinks=true,urlcolor=inkblue,linkcolor=inkblue,pdftitle={Square-root evaluation of a radical isogeny step},pdfauthor={Runsen WANG}}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,topsep=3pt,leftmargin=1.8em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Radical isogenies}\fancyhead[R]{\small Algorithm and verification}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\large\bfseries\color{inkblue}#1}\par}
+\newcommand{\AG}{\widetilde O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\divi}{\operatorname{div}}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{inkblue}\bfseries Research note \enspace / \enspace 26 November 2026}\par
+{\LARGE\bfseries Square-root evaluation of a radical isogeny step\par}
+{\normalsize Runsen WANG\footnote{\href{mailto:wangrs2025@shanghaitech.edu.cn}{\texttt{wangrs2025@shanghaitech.edu.cn}}}}\par
+{\small School of Information Science and Technology, ShanghaiTech University}\par
+\vspace{3pt}
+The output of a radical step is a quotient elliptic curve together with a point that generates the next kernel. Decru expresses the coordinates of this distinguished point using five sums of prefix products. We give a deterministic algorithm, conditional only on the indicated root extraction, that evaluates all five sums in softly square-root time in the order of the input point. The main identity compresses an arbitrarily long product of translated coordinates into a single chord quotient.
+\sect{Theorem}
+Let \(N\ge4\), let \(K\) be a field of characteristic prime to \(2N\) (or characteristic zero), and let \(P\in E(K)\) have exact order \(N\). Let \(\varphi:E\longrightarrow E'\) be the normalized V\'elu quotient with kernel \(\langle P\rangle\), using Tate coordinates for the input pair. Given one extraction of the radical specifying a branch, one can compute the pointed quotient \((E',P')\), with
+\[
+                 \widehat\varphi(P')=P,\qquad \operatorname{ord}(P')=N,
+\]
+using \(\AG(\sqrt N)\) additional field operations. The output includes the Tate parameters of the next step and the change of variables to the normalized quotient. All input-dependent preprocessing is included. If the chosen root \(\beta\) lies outside \(K\), operations after extraction are counted over \(K(\beta)\). A root extraction and a field multiplication are charged separately.
+
+\sect{The five scalar quantities}
+Work on \(y^2+a_1xy+a_3y=x^3-bx^2\), where \(a_1=1-c,\ a_3=-b,\ P=(0,0)\). The usual change to this form uses constant work for a pointed Weierstrass curve of order at least four. Write \(x_i=x(iP)\) and define
+\[
+ U_i=\prod_{k=2}^i x_k,\quad U_1=1,\qquad
+ \alpha^N=-1/(b^2 U_{N-2}),\qquad \beta=-\alpha,\qquad h_i=\alpha^i U_i .
+\]
+Here \(\alpha\) fixes the branch. In particular the reciprocal \(1/(b^2U_{N-2})\) is \(\beta^N\) for odd \(N\); the sign of \(\beta^N\) changes for even \(N\). The denominators are nonzero since \(x_i=0\) only at multiples congruent to \(\pm 1\bmod N\).
+For \(e=(e_0,\ldots,e_r)\) from
+\[
+          \E=\{(1),(2),(1,1),(2,1),(1,1,1)\}
+\]
+define \(M_e=\sum_{i=1}^{N-2-r}\prod_{t=0}^r h_{i+t}^{e_t}\), taking an empty sum as zero. By Decru [1, Thm.~3.1 and Prop.~3.2], the five \(M_e\), the last value \(h_{N-2}\), and the input scalars determine the desired output in constant work. We accelerate this evaluation; the correspondence between the chosen root and the distinguished point is Decru's theorem.
+
+{\small\textbf{Research contributions.} Runsen WANG initiated the project by asking OpenAI's GPT-6.2 Astra to investigate a problem about isogenies. Astra developed the algorithm, drafted the proof, and produced the implementation and computational tests.}\par
+
+\newpage
+\sect{1. A chord represents an entire window}
+For \(j\ge1\) put \(F_j(Q)=\prod_{t=1}^j x(Q+tP)\) and put \(F_0=1\). The coordinate \(x\) has divisor \([P]+[-P]-2[O]\). Translation and addition of its divisors leave
+\begin{equation}
+     \divi(F_j)=[O]+[-(j+1)P]-[-P]-[-jP].                 \tag{1}
+\end{equation}
+Let \(L_j=y-s_jx-d_j\) cut the chord through \(-P,-jP\), using the tangent when \(j=1\). Its third intersection with \(E\) is \((j+1)P\). Throughout the baby range \(1\le j\le m+1\) used below and \(N\ge64\), this line is nonvertical. Divisors show that
+\[
+ F_j(Q)=C_j\,\frac{x(Q)-x_{j+1}}{L_j(Q)}.
+\]
+To fix the constant evaluate at \(Q=P\). The intercept is \(d_j=b\), since \(-P=(0,b)\). Using \(L_j(P)=-b\) and \(x(P)-x_{j+1}=-x_{j+1}\) gives \(C_j=bU_j\). This calibration uses the original chord ratio, for which both quantities are nonzero at \(P\).
+
+Writing \(\iota(Q)=-Q\) and restricting the line norm to the curve gives
+\[
+     L_j(Q)L_j(\iota Q)=-x(x-x_j)(x-x_{j+1}).
+\]
+Indeed the three roots are the three intersections and the leading coefficient is \(-1\), counting multiplicity. In particular the expression used in the algorithm is
+\begin{equation}
+ F_j(x,y)=bU_j\,\frac{y+(a_1+s_j)x}{x(x-x_j)}.              \tag{2}
+\end{equation}
+For \(j=1\) this recovers \(x(Q+P)=by(Q)/x(Q)^2\). Formula (2) is an identity of rational functions. We avoid its removable singularities when evaluating, as follows.
+
+\sect{2. Block heads and the radical}
+For \(N<64\) use the direct formula. Otherwise take \(m=\lfloor\sqrt N\rfloor\). Use full blocks \([d,d+m-1]\) with heads
+\[
+             d=2m,3m,\ldots,\qquad d+m+1\le N-2 .
+\]
+The omitted prefix and suffix together have \(O(m)\) indices. Precompute \(P,\ldots,(2m+1)P\), the chord data through \(j=m+1\), and the heads \(dP\) by additions of \(mP\). For \(1\le j\le m+1\), these heads satisfy \(d\not\equiv\pm1,\pm j\bmod N\). All denominators in (2) are therefore nonzero. Standard group operations include doubling and the identity cases; the argument also covers a head of order two for even \(N\).
+
+Compute \(U_{2m}\) directly and update each anchor by
+\[
+                      U_{d+m}=U_d F_m(dP).
+\]
+Evaluate (2) for each head in constant work. A final suffix traversal yields \(U_{N-2}\). Thus the pre-root pass costs \(O(m+N/m)\) field operations. Once \(\alpha\) is fixed, obtain \(h_d=\alpha^dU_d\) using consecutive powers of \(\alpha^m\). The first and last segments can be regenerated from their anchors at the same cost. Alternatively the division-polynomial formula in [1] gives the radicand in \(O(\log N)\) operations by itself [5]. The improvement established here concerns the five weighted sums.
+
+\newpage
+\sect{3. Simultaneous evaluation of the five sums}
+Let \(w=\sum_t e_t\). Construct one rational function for each \(e\in\E\):
+\begin{equation}
+ A_e(Q)=\sum_{j=0}^{m-1}\prod_{t=0}^r
+                   \big(\alpha^{j+t} F_{j+t}(Q)\big)^{e_t}.             \tag{3}
+\end{equation}
+The same function serves every full block, since
+\[
+ h_{d+j+t}=h_d\alpha^{j+t}F_{j+t}(dP).
+\]
+Its contribution to \(M_e\) is therefore \(h_d^w A_e(dP)\). For the triple pattern the term starting at \(d+m-1\) reads through \(d+m+1\). Our block convention includes those two values. Every summand is assigned by its starting index exactly once. On the two boundary segments use the direct recurrence with the pattern-specific last index \(N-2-r\).
+
+\textbf{Fast arithmetic.}
+Each summand in (3) can be stored as \((A(x)+y B(x))/D(x)\) with polynomials of bounded degree independent of \(N\). This follows from (2), \(w\le3\), and reduction by \(y^2=x^3-bx^2-(a_1x+a_3)y\). Precompute the baby powers of \(\alpha\) successively. A balanced sum tree combines triples by
+\[
+ (A,B,D)\oplus(U,V,W)=(AW+UD,\;BW+VD,\;DW).
+\]
+At a node with \(k\) leaves the degrees are \(O(k)\), without any cancellation or polynomial gcd. For degree-\(k\) multiplication cost \(\mathsf M(k)\), construction costs \(O(\mathsf M(m)\log m)\) for regular quasi-linear multiplication. Evaluate the final three polynomials at all \(x(dP)\) by a subproduct/remainder tree and substitute \(y(dP)\). Repeated abscissas present no obstruction to evaluation. Every factor in the final denominator is nonzero at the designated points.
+
+The native implementation factors the common power of \(x\) out of each pattern. For a segment of indices it uses the product of \((x-x_k)^{\max e_t}\) for the covered offsets as a common denominator; neighboring segments can share the overlap. This reduces intermediate degrees while leaving (3) unchanged.
+
+The five trees take \(\AG(m+N/m)\) field operations altogether, as do evaluations and boundary processing. Taking \(m=\lfloor\sqrt N\rfloor\) proves the stated complexity. The argument charges inversions as field operations and counts one chosen radical. Its constant-size output and its only point input, \(P\), suffice to iterate the radical step.
+
+\textbf{Recovering the next kernel.}
+For example the quantities fed to [1, Eqns.~(8)--(9)] include
+\[
+ S_2=(b/\alpha)M_{(1,1)}-b h_{N-2},\qquad
+ S_3=\alpha^{-3}M_{(1,1,1)}-\alpha^{-2}h_{N-2}^2-\alpha^{-1}h_{N-2}.
+\]
+The others are \(bM_{(1)},\,b^2 M_{(2)},\,b^2\alpha^{-1}M_{(2,1)}\) for \(S_1,S_{1,1},S_{1,2}\). The change of variables \((u,r,s,t)\) and next Tate coefficients follow as in [1]. The normalized quotient is recovered by this isomorphism and the distinguished point on it is \((r,t)\). The output coordinates specify the branch that accompanies the chosen radical.
+
+\newpage
+\input{experiment}
+\end{document}
