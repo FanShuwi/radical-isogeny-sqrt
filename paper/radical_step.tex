@@ -30,12 +30,12 @@ Let \(N\ge4\), let \(K\) be a field of characteristic prime to \(2N\) (or charac
 using \(\AG(\sqrt N)\) additional field operations. The output includes the Tate parameters of the next step and the change of variables to the normalized quotient. All input-dependent preprocessing is included. If the chosen root \(\beta\) lies outside \(K\), operations after extraction are counted over \(K(\beta)\). A root extraction and a field multiplication are charged separately.
 
 \sect{The five scalar quantities}
-Work on \(y^2+a_1xy+a_3y=x^3-bx^2\), where \(a_1=1-c,\ a_3=-b,\ P=(0,0)\). The usual change to this form uses constant work for a pointed Weierstrass curve of order at least four. Write \(x_i=x(iP)\) and define
+Work on \(y^2+a_1xy+a_3y=x^3-bx^2\), where \(a_1=1-c,\ a_3=-b,\ P=(0,0)\). The usual change to this form takes constant work when the marked point has order at least four. Write \(x_i=x(iP)\) and define
 \[
- U_i=\prod_{k=2}^i x_k,\quad U_1=1,\qquad
- \alpha^N=-1/(b^2 U_{N-2}),\qquad \beta=-\alpha,\qquad h_i=\alpha^i U_i .
+ U_1=1,\quad U_i=\prod_{k=2}^i x_k,\qquad
+ \rho=\frac{1}{b^2 U_{N-2}},\qquad h_i=\alpha^i U_i .
 \]
-Here \(\alpha\) fixes the branch. In particular the reciprocal \(1/(b^2U_{N-2})\) is \(\beta^N\) for odd \(N\); the sign of \(\beta^N\) changes for even \(N\). The denominators are nonzero since \(x_i=0\) only at multiples congruent to \(\pm 1\bmod N\).
+The selected root \(\alpha\) satisfies \(\alpha^N=-\rho\). In Decru's convention \(\beta=-\alpha\), so \(\beta^N=(-1)^{N+1}\rho\). The product defining \(\rho\) is nonzero: the only multiples of \(P\) with abscissa zero are \(\pm P\), and neither occurs among \(2P,\ldots,(N-2)P\).
 For \(e=(e_0,\ldots,e_r)\) from
 \[
           \E=\{(1),(2),(1,1),(2,1),(1,1,1)\}
@@ -99,7 +99,7 @@ Each summand in (3) can be stored as \((A(x)+y B(x))/D(x)\) with polynomials of 
 \]
 At a node with \(k\) leaves the degrees are \(O(k)\), without any cancellation or polynomial gcd. For degree-\(k\) multiplication cost \(\mathsf M(k)\), construction costs \(O(\mathsf M(m)\log m)\) for regular quasi-linear multiplication. Evaluate the final three polynomials at all \(x(dP)\) by a subproduct/remainder tree and substitute \(y(dP)\). Repeated abscissas present no obstruction to evaluation. Every factor in the final denominator is nonzero at the designated points.
 
-The native implementation factors the common power of \(x\) out of each pattern. For a segment of indices it uses the product of \((x-x_k)^{\max e_t}\) for the covered offsets as a common denominator; neighboring segments can share the overlap. This reduces intermediate degrees while leaving (3) unchanged.
+The native implementation handles the \(j=0\) summand separately because \(F_0=1\). For \(j\ge1\), each denominator contains the common factor \(x^w\). After factoring it out, a segment with starting indices \(a\le j\le b_0\) uses \(\prod_{k=a}^{b_0+r}(x-x_k)^{\max_t e_t}\) as a common denominator; neighboring segments can share their overlapping factors. This reduces intermediate degrees while leaving (3) unchanged.
 
 The five trees take \(\AG(m+N/m)\) field operations altogether, as do evaluations and boundary processing. Taking \(m=\lfloor\sqrt N\rfloor\) proves the stated complexity. The argument charges inversions as field operations and counts one chosen radical. Its constant-size output and its only point input, \(P\), suffice to iterate the radical step.
 
