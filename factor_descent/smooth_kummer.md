@@ -7,7 +7,7 @@ Research note, 3 December 2026. The proposed algorithm works in an algebraic fie
 Let $`K`$ have characteristic prime to $`2N`$. Start with a nonsingular curve in Tate normal form $`E=E_{b,c}`$, $`P=(0,0)`$ of exact order $`N\ge4`$. Use the repository's conventions $`\alpha=-\beta`$, $`\alpha^N=-1/(b^2\prod_{i=2}^{N-2}x(iP))`$. Let $`L=K(\alpha)`$. Suppose $`N=\prod_{i=1}^s\ell_i`$ is supplied, with the $`\ell_i`$ prime, with repetitions allowed. The composite normalized Vélu quotient and the point specified by this exact $`\alpha`$ can be calculated using one chosen radical and
 
 ```math
-     O\!\left(\log N+\sum_i \operatorname{poly}(\ell_i)(1+\log N)\right)
+     O\!\left(\log N+\sum_i \mathrm{poly}(\ell_i)(1+\log N)\right)
 ```
 
 additional field operations (after extracting the root, arithmetic in $`L`$ is charged as in the repository). The polynomial is an absolute fixed polynomial from bounded-degree curve and polynomial arithmetic. In particular, bounded-prime smooth orders cost $`O_B(\log^2 N)`$ for $`\max\ell_i\le B`$. This is an arithmetic-complexity proof with a small-instance check of its main normalization, rather than an optimized runtime bound. A factorization can also be recovered by division by primes through fixed $`B`$, counting integer work separately. Computing the original radicand does not require forming its written product: Decru's (6) computes $`\beta^N=-W_{N-2}/(b W_{N-1})`$ via a binary division-polynomial recurrence in $`O(\log N)`$ field operations.
@@ -19,7 +19,7 @@ Put $`E_0=E`$, $`P_0=P`$, $`n_0=N`$. For each prime $`\ell=\ell_i`$, take the no
 On $`E_i`$ take the local parameter $`t_i=-x/y`$ at the origin. Write $`D_i=[P_i]-[O]`$. If $`P_i\ne O`$, let $`f_i`$ be the function of divisor $`n_iD_i`$ with Laurent leading coefficient one, so $`f_i\sim t_i^{-n_i}`$. Put $`f_s=1`$. Pullback by $`\psi_i`$ on $`\mathrm{Pic}^0`$ corresponds to $`\phi_i`$; consequently there is a rational function $`h_i`$ over $`K`$ with
 
 ```math
-  \operatorname{div}h_i=\psi_i^*D_{i-1}-D_i .
+  \mathrm{div}(h_i)=\psi_i^*D_{i-1}-D_i .
 ```
 
 Its pole divisor has degree at most $`\ell_i+1`$. The coefficient of its first Laurent term at $`O`$ is specified to be $`1/\ell_i`$. For $`i\lt s`$ it is a regular unit at $`O`$, and for $`i=s`$ it has a simple pole. Indeed $`t_{i-1}\circ\psi_i=\ell_i t_i+O(t_i^2)`$ by normalized forward differentials and $`\psi_i\phi_i=[\ell_i]`$. Equality of divisors and Laurent leading coefficients now gives
@@ -33,9 +33,11 @@ Write $`G_i=h_i^{n_i}f_i`$. Its divisor is $`n_i\psi_i^*D_{i-1}`$ and $`G_i^{\el
 Start at $`Q_0=-P`$ with $`r_0=b\alpha`$. At level $`i`$, select the point and update the root as follows:
 
 ```math
- \psi_i(Q_i)=Q_{i-1},\qquad
- G_i(Q_i)=r_{i-1}^{n_i},\qquad
- r_i=r_{i-1}/h_i(Q_i).
+\begin{aligned}
+\psi_i(Q_i)&=Q_{i-1},\\[2pt]
+G_i(Q_i)&=r_{i-1}^{n_i},\\[2pt]
+r_i&=r_{i-1}/h_i(Q_i).
+\end{aligned}
 ```
 
 The invariant is $`r_i^{n_i}=f_i(Q_i)`$. The map $`T\mapsto G_i(X+T)/G_i(X)`$ on $`\ker\psi_i`$ takes values in $`\mu_{\ell_i}`$, independent of $`X`$. If it were trivial, $`G_i`$ would descend to a function on the quotient $`E_{i-1}`$, and $`n_iD_{i-1}`$ would be principal. But $`P_{i-1}`$ has order $`\ell_i n_i`$. The character is therefore faithful, since $`\ell_i`$ is prime. The $`\ell_i`$ distinct geometric preimages provide each possible root exactly once. The solution is rational over $`L`$, also when the other geometric candidates are outside $`L`$.
@@ -76,10 +78,10 @@ The original Tate parameter has leading term $`z/\kappa`$, and the same holds fo
 Translation by $`v`$ gives cancelling multipliers by sigma quasi-periodicity; translation by $`\gamma\in\Lambda`$ contributes $`\exp(\eta(\omega)\gamma-\eta(\gamma)\omega)=1`$ by the Legendre relation. The leading term equals $`\kappa/(Nz)`$, so this is precisely the algebraically normalized $`H`$. For $`z=-w`$ oddness and quasi-periodicity give
 
 ```math
- H(-w)=-
-   \frac{\kappa\sigma(2v)}{\sigma(v)^2}
-   e^{\eta(\lambda)v-\eta(\omega)w}
-       =-b\beta(w)=b\alpha.
+\begin{aligned}
+H(-w)&=-\frac{\kappa\sigma(2v)}{\sigma(v)^2}\,e^{\eta(\lambda)v-\eta(\omega)w}\\[2pt]
+&=-b\beta(w)=b\alpha.
+\end{aligned}
 ```
 
 This proves both $`(b\alpha)^N=f_0(-P)`$ and the match to the individual labelled branch, including the minus sign on the final point. Output $`-Q_s`$. Recover Tate parameters and the coordinate change by the usual constant-cost marked-curve conversion for points of order at least four.
@@ -88,7 +90,7 @@ The calibration extends to characteristic prime to $`2N`$: the moduli of nonsing
 
 ## Operation counts
 
-Construct each small Vélu map by the usual enumeration of its rational cyclic kernel. The dual of a degree-$`\ell`$ factor can be computed deterministically by expressing $`[\ell]`$ as a rational map of degree $`\ell^2`$ and recovering $`\psi`$ from $`\psi\phi=[\ell]`$ by bounded-degree coefficient linear algebra, separately for coordinates if required; factors and unknown map coordinates all have degree polynomial in $`\ell`$. Computing $`h_i`$ takes polynomial work in $`\ell`$: prescribe its divisor and Laurent coefficient by Riemann–Roch linear algebra on the Weierstrass curve. Pole and zero supports are the fibres above two rational points plus $`P_i,O`$, given by equations of polynomial degree in $`\ell`$; solving uses their finite coordinate algebras and requires no splitting field. For example, clear finite poles with products of x-denominators (using multiplicities large enough), then solve for the numerator in the genus-one pole basis $`1,x,y,x^2,xy,\ldots`$ of polynomial size, imposing vanishing orders and the Laurent normalization. Vertical multiplicities may be retained in the local divisor arithmetic. Extraction of the order-$`\ell`$ kernel generator takes $`O(\log n_{i-1})`$ scalar-multiplication work. Evaluating Miller, powers, and the linear-algebra filter in an algebra of dimension $`\ell`$ costs $`\operatorname{poly}(\ell)(1+\log N)`$. No large composite isogeny is expanded. No tight claim on the $`B`$-dependence or a practically fast Riemann–Roch implementation follows from this conservative bound.
+Construct each small Vélu map by the usual enumeration of its rational cyclic kernel. The dual of a degree-$`\ell`$ factor can be computed deterministically by expressing $`[\ell]`$ as a rational map of degree $`\ell^2`$ and recovering $`\psi`$ from $`\psi\phi=[\ell]`$ by bounded-degree coefficient linear algebra, separately for coordinates if required; factors and unknown map coordinates all have degree polynomial in $`\ell`$. Computing $`h_i`$ takes polynomial work in $`\ell`$: prescribe its divisor and Laurent coefficient by Riemann–Roch linear algebra on the Weierstrass curve. Pole and zero supports are the fibres above two rational points plus $`P_i,O`$, given by equations of polynomial degree in $`\ell`$; solving uses their finite coordinate algebras and requires no splitting field. For example, clear finite poles with products of x-denominators (using multiplicities large enough), then solve for the numerator in the genus-one pole basis $`1,x,y,x^2,xy,\ldots`$ of polynomial size, imposing vanishing orders and the Laurent normalization. Vertical multiplicities may be retained in the local divisor arithmetic. Extraction of the order-$`\ell`$ kernel generator takes $`O(\log n_{i-1})`$ scalar-multiplication work. Evaluating Miller, powers, and the linear-algebra filter in an algebra of dimension $`\ell`$ costs $`\mathrm{poly}(\ell)(1+\log N)`$. No large composite isogeny is expanded. No tight claim on the $`B`$-dependence or a practically fast Riemann–Roch implementation follows from this conservative bound.
 
 ## Executable quadratic-fibre algorithm
 
@@ -97,15 +99,21 @@ Construct each small Vélu map by the usual enumeration of its rational cyclic k
 Here are the explicit formulas used. Complete the square, but retain a general cubic so that characteristic three is allowed. Translate its rational order-two kernel generator to $`(0,0)`$ by $`u=x-e_0`$; the equation becomes $`y^2=u^3+Au^2+Bu`$. Put $`K_2=A^2-4B`$. The degree-two forward map is
 
 ```math
- X=u+A+B/u,\quad Y=y(1-B/u^2),\qquad
- Y^2=X^3-2AX^2+K_2X .
+\begin{aligned}
+X&=u+A+B/u,\\[2pt]
+Y&=y(1-B/u^2),\\[2pt]
+Y^2&=X^3-2AX^2+K_2X.
+\end{aligned}
 ```
 
 Its dual has coordinates $`e_0+(X-2A+K_2/X)/4,\ Y(1-K_2/X^2)/8`$. Hence above $`Q=(q,z)`$ we work exactly in the algebra
 
 ```math
-  X^2-dX+K_2=0,\quad d=4(q-e_0)+2A,\qquad
-  Y=8z(dX-2K_2)/(d^2-4K_2).
+\begin{aligned}
+d&=4(q-e_0)+2A,\\[2pt]
+0&=X^2-dX+K_2,\\[2pt]
+Y&=\frac{8z(dX-2K_2)}{d^2-4K_2}.
+\end{aligned}
 ```
 
 The discriminant is nonzero on the queried fibre: $`Q`$ has order $`N\ge4`$ so $`z\ne0`$, whereas a ramified x-coordinate would give $`X^2=K_2`$ and dual y-coordinate zero. The analogous chosen-mark fibre used for $`L_{R,S}`$ can have $`z=0`$ only on the final layer, where its two simple roots still give the line $`Y=0`$. In a nonfinal layer the common third intersection of the two chords representing $`h_i`$ has order dividing $`\mathrm{lcm}(2,n_i)\lt N`$. Neither chord vanishes on a candidate, so the direct quotient is safe without intermediate cancellation. The final denominator $`X`$ vanishes only at the nonzero dual kernel point.

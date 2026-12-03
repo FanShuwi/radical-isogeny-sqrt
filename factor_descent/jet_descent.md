@@ -4,10 +4,10 @@ This supplements the [divisor proof](smooth_theta.md). The two coordinates come 
 
 ## Normalizations and readout lemma
 
-Let $`\pi:C\to C_1`$ be a normalized separable Vélu isogeny on general Weierstrass models, with $`a_1,a_2,a_3`$ the same on both curves. Let $`A\in C`$, $`B\in C_1`$ be nonzero. Suppose the rational function $`G`$ has
+Let $`\pi:C\to C_1`$ be a normalized separable Vélu isogeny on general Weierstrass models, with $`a_1,a_2,a_3`$ the same on both curves. Let $`A\in C`$, $`B\in C_1`$ be nonzero. Suppose $`G(O)=1`$ and its divisor is
 
 ```math
- \mathrm{div}(G)= [O]-[-A]-\pi^*([O_1]-[-B]),\qquad G(O)=1 .
+\mathrm{div}(G)=[O]-[-A]-\pi^*([O_1]-[-B]).
 ```
 
 This is the divisor of the subgroup trace in [the divisor construction](smooth_theta.md) with $`A=-U`$, $`B=-U_1`$. Denote by $`\partial`$ the derivation dual to $`\omega=dx/(2y+a_1x+a_3)`$. It is globally regular and nowhere vanishing, satisfies $`\partial x=2y+a_1x+a_3`$, and commutes with normalized isogeny pullback. Set $`L=(\partial G)/G`$. Then
@@ -15,12 +15,11 @@ This is the divisor of the subgroup trace in [the divisor construction](smooth_t
 ```math
 \begin{aligned}
 x_1(B)&=x(A)-(\partial L)(O),\\[2pt]
-2y_1(B)+a_1x_1(B)+a_3
- &=2y(A)+a_1x(A)+a_3-(\partial^2 L)(O).
+(\partial_1 x_1)(B)&=(\partial x)(A)-(\partial^2 L)(O).
 \end{aligned}
 ```
 
-In particular this recovers the sign of $`B`$, including at exceptional abscissas, and uses only division by 2 in the ground field.
+Here $`\partial_1`$ is the corresponding derivation on the target, so $`(\partial_1 x_1)(B)=2y_1(B)+a_1x_1(B)+a_3`$. In particular this recovers the sign of $`B`$, including at exceptional abscissas, and uses only division by 2 in the ground field.
 
 The [algebraic proof](algebraic_jet_proof.md) gives both identities directly in arbitrary characteristic prime to $`2N`$, including characteristic three. It first establishes an identity for the logarithmic derivative of a function in terms of its principal divisor, and then applies the normalized Vélu formula.
 
@@ -54,10 +53,10 @@ Generate the reduced weight functions $`B_h`$ and points $`hR`$ by giant steps o
 
 Only a constant jet overhead is needed: the true poles of $`H_m`$ lie at $`U`$ (order at most 1, or 2 if it coincides with a pole from another listed form) and the $`-jR`$ (at most 2); $`B_h`$ has pole order at most 2. In a reduced common-denominator representation (remove polynomial gcd of $`A,B,C`$) at each fibre of the two-sheeted x-map, the necessary denominator multiplicity is bounded by these pole orders, up to a bounded local ramification factor. This also follows by interpolating the two inverse local branches, with a simple ramification correction at 2-torsion. Thus regularized values and jets require only fixed-order local expansions at exceptional affine abscissas. At $`O`$ use reversed leading coefficients of the polynomials and the Weierstrass Laurent parameter. Use complete local curve coordinates at ramification or infinity, not a division by a vanishing affine derivative. Computing expansions at all heads remains $`\widetilde O(m+d/m)`$ with fast polynomial arithmetic. For the terminal point obtain $`x_1(B),y_1(B)`$ by the lemma; obtain the quotient and at most one additional image point by ordinary square-root Vélu for odd prime degree (degree 2 is bounded; split even factors when necessary).
 
-The resulting arithmetic bound for the supplied prime factorization is
+For the supplied prime factorization, put $`n_i=N/\prod_{j\lt i}d_j`$. The resulting arithmetic bound is
 
 ```math
-   \widetilde O\!\left(\sum_{i=1}^s\sqrt{d_i}\; + \sum_i\log n_i\right),\qquad n_i=N/\prod_{j<i}d_j .
+\widetilde O\!\left(\sum_{i=1}^s\sqrt{d_i}+\sum_{i=1}^s\log n_i\right).
 ```
 
 Here the summation notation means the prime *factors with multiplicity*; e.g. for 12, take 2,2,3. The tilde hides logarithms in polynomial arithmetic. If all factors are bounded by a fixed constant, use ordinary constant-degree computations instead and obtain $`O_B(\log^2 N)`$ including per-layer cocycle powering. The initial radicand/root and input assumptions are as in [the divisor construction](smooth_theta.md). A one-stage prime application remains square-root in its prime.
@@ -70,8 +69,10 @@ The implementation in `sqrt_quotient.py` uses the odd representatives of the non
 
 ```math
 \begin{aligned}
-t&=6s_2+b_2s_1+b_4h, & a'_4&=a_4-5t,\\[2pt]
-w&=10s_3+2b_2s_2+3b_4s_1+b_6h, & a'_6&=a_6-b_2t-7w.
+t&=6s_2+b_2s_1+b_4h,\\[2pt]
+w&=10s_3+2b_2s_2+3b_4s_1+b_6h,\\[2pt]
+a'_4&=a_4-5t,\\[2pt]
+a'_6&=a_6-b_2t-7w.
 \end{aligned}
 ```
 
@@ -79,19 +80,24 @@ For an input abscissa $`X`$ outside the kernel set $`r_j=\sum_u(X-u)^{-j}`$. Its
 
 ```math
 \begin{aligned}
-X' &=X+F(X)r_2-T(X)r_1+2(hX-s_1),\\[2pt]
-\frac{dX'}{dX}
-   &=1+3T(X)r_2-2F(X)r_3-(12X+b_2)r_1+2h.
+X'={}&X+F(X)r_2-T(X)r_1\\[2pt]
+&+2(hX-s_1),\\[2pt]
+\frac{dX'}{dX}={}&1+3T(X)r_2-2F(X)r_3\\[2pt]
+&-(12X+b_2)r_1+2h.
 \end{aligned}
 ```
 
 These follow by expanding $`T(u)/(X-u)+F(u)/(X-u)^2`$ around $`X`$. The signed y-coordinate follows from normalized pullback of the differential. The implementation obtains $`s_1,s_2,s_3`$ via the reversed kernel polynomial to order three at infinity; the normalized Taylor expansion through degree three at $`X`$ gives $`r_1,r_2,r_3`$ by Newton's identities. A zero constant at finite $`X`$ signals an input in the kernel. All expansions are Hasse expansions; characteristic three is allowed.
 
-For abscissas $`u,v`$ of a baby and a giant point, complete the square to get $`Y^2=X^3+AX^2+BX+C`$. A factor for their two sums up to signs is
+For abscissas $`u,v`$ of a baby and a giant point, complete the square to get $`Y^2=X^3+AX^2+BX+C`$. The quadratic factor for their two sums up to signs is $`DZ^2-2LZ+M`$, where
 
 ```math
- (u-v)^2 Z^2-2[u^2 v+u v^2+2 Auv+B(u+v)+2C]Z
- +(uv-B)^2-4C(u+v+A).
+\begin{aligned}
+D&=(u-v)^2,\\[2pt]
+L&=u^2v+uv^2+2Auv\\[2pt]
+&\quad{}+B(u+v)+2C,\\[2pt]
+M&=(uv-B)^2-4C(u+v+A).
+\end{aligned}
 ```
 
-It equals $`(u-v)^2 (Z-x(U+V))(Z-x(U-V))`$ by the chord law. Odd baby indices $`1,3,\dots,2b-1`$ around giant centers $`2b,6b,\dots,(4g-2)b`$ cover all odd indices through $`4bg-1`$, each once. Set $`b\asymp \sqrt d`$, $`g=\lfloor(d-1)/(4b)\rfloor`$; the remainder has $`O(b)`$ terms. Build the product over baby indices as a polynomial in $`v`$ with truncated series coefficients in the expansion variable, and evaluate at all giant abscissas by a product/remainder tree. The factor $`(u-v)^2`$ is constant in the expansion variable and cancels upon normalization. Odd representatives $`1,3,\ldots,d-2`$ meet each pair exactly once even when the degree is odd composite. This is an implementation of the usual square-root Vélu idea, not a new claim about ordinary quotient evaluation.
+This quadratic equals $`(u-v)^2 (Z-x(U+V))(Z-x(U-V))`$ by the chord law. Odd baby indices $`1,3,\dots,2b-1`$ around giant centers $`2b,6b,\dots,(4g-2)b`$ cover all odd indices through $`4bg-1`$, each once. Set $`b\asymp \sqrt d`$, $`g=\lfloor(d-1)/(4b)\rfloor`$; the remainder has $`O(b)`$ terms. Build the product over baby indices as a polynomial in $`v`$ with truncated series coefficients in the expansion variable, and evaluate at all giant abscissas by a product/remainder tree. The factor $`(u-v)^2`$ is constant in the expansion variable and cancels upon normalization. Odd representatives $`1,3,\ldots,d-2`$ meet each pair exactly once even when the degree is odd composite. This is an implementation of the usual square-root Vélu idea, not a new claim about ordinary quotient evaluation.

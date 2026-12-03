@@ -13,8 +13,11 @@ When $`p=4\ell-1`$, two degree-two isogenies suffice, alongside $`O(\log p)`$ ex
 Write $`\pi`$ for the $`p`$-power Frobenius and $`\phi:E\to E'`$ for the normalized quotient by $`\langle P\rangle`$. Trace zero gives $`\widehat\pi=-\pi`$ and $`(1-\pi)(1+\pi)=[p+1]`$. The separable endomorphisms $`1-\pi`$ and $`1+\pi`$ are dual and each has degree $`p+1`$. Since $`(1-\pi)(P)=O`$, there is an isogeny $`h:E'\to E`$ of degree $`d`$ such that
 
 ```math
-h\circ\phi=1-\pi,\qquad
-\widehat\phi\circ g=1+\pi,\qquad g=\widehat h:E\to E'.
+\begin{aligned}
+h\circ\phi&=1-\pi,\\[2pt]
+\widehat\phi\circ g&=1+\pi,\\[2pt]
+g&=\widehat h:E\to E'.
+\end{aligned}
 ```
 
 Thus $`\ker g`$ is a subgroup of order $`d`$ in $`\ker(1+\pi)`$. The latter group has order $`\ell d`$ and corresponds to the rational points of the quadratic twist. By coprimality its subgroup of elements of order dividing $`d`$ is precisely $`\ker g`$; it need not be cyclic.
@@ -22,8 +25,11 @@ Thus $`\ker g`$ is a subgroup of order $`d`$ in $`\ker(1+\pi)`$. The latter grou
 Construct the normalized isogeny $`g_0`$ with this kernel by successively taking quotients by prime-order subgroups and forwarding residual kernel elements. In short Weierstrass form, $`g=I_\ell\circ g_0`$, where $`I_u(x,y)=(u^2x,u^3y)`$. Indeed, $`1+\pi`$ has differential multiplier $`1`$ and $`\widehat\phi`$ has multiplier $`\ell`$, forcing the final isomorphism to have multiplier $`1/\ell`$. The scaling sends the coefficients $`(A_0,B_0)`$ to $`(\ell^4 A_0,\ell^6 B_0)`$. To recover the point, take $`m=(\ell+1)/2`$. Because $`\pi(P)=P`$,
 
 ```math
-R=g([m]P),\qquad
-\widehat\phi(R)=(1+\pi)([m]P)=[2m]P=P.
+\begin{aligned}
+R&=g([m]P),\\[2pt]
+\widehat\phi(R)&=(1+\pi)([m]P)\\[2pt]
+&=[2m]P=P.
+\end{aligned}
 ```
 
 The dual kernel is the Cartier dual of $`\langle P\rangle`$, hence isomorphic to $`\mu_\ell`$. Since $`\gcd(\ell,p-1)=1`$, it has no nontrivial $`\mathbb F_p`$-point: $`R`$ is the unique rational lift. Also, the map $`x\mapsto x^\ell`$ permutes $`\mathbb F_p`$, so there is a unique base-field radical choice.
@@ -47,7 +53,11 @@ For a residual prime $`r`$, let $`r^v`$ be the exact $`r`$-part of $`p+1`$. Gene
 Run `python complement_check.py` for direct degree-$`\ell`$ Vélu and dual checks over 29 small prime fields (120 fixtures). Run `python large_prime_step.py` for a 256-bit prime-degree case in which source and target are non-isomorphic:
 
 ```math
-\ell=46921\cdot 2^{240}+1,\qquad p=4\ell-1,\qquad E:y^2=x^3+x.
+\begin{aligned}
+\ell&=46921\cdot 2^{240}+1,\\[2pt]
+p&=4\ell-1,\\[2pt]
+E&:\ y^2=x^3+x.
+\end{aligned}
 ```
 
 The large test uses no point enumeration or degree-$`\ell`$ Vélu. The complementary twist subgroup is cyclic of order four. The program evaluates two forward $`2`$-isogenies and their duals for the independent check $`[2]\widehat g(R)=[4]P`$, equivalent to $`\widehat\phi(R)=P`$ on these rational $`\ell`$-torsion points. It verifies the primality of $`\ell`$ by Pocklington with witness $`3`$ and known factor $`2^{240}`$ of $`\ell-1`$. Over the candidate modulus $`p`$, it verifies an affine point of exact order $`\ell`$ using invertible-denominator additions on a nonsingular curve. Hasse's bound at a hypothetical prime factor at most $`\sqrt p`$ then proves $`p`$ prime.

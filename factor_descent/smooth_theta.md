@@ -17,7 +17,7 @@ In particular a fixed smoothness bound gives a polynomial in $`\log N`$; the con
 Set $`D=[O]-[-P]`$, $`\tau(Q)=Q+P`$, $`a(Q)=\alpha x(Q+P)`$, and $`T f=a\,\tau^*f`$. Translation acts on divisors by $`\tau^*[V]=[V-P]`$. Then
 
 ```math
- \operatorname{div}(a)=D-\tau^*D,\qquad T^N=1 .
+ \mathrm{div}(a)=D-\tau^*D,\qquad T^N=1 .
 ```
 
 The latter follows because the full orbit product of the $`x`$-function is constant by its divisor. Evaluating at $`Q\to O`$ gives $`-b^2\prod_{i=2}^{N-2}x(iP)`$: the two factors from $`P,-P`$ have opposite linear terms of magnitude $`b`$, and the factor at $`O`$ has principal term $`t^{-2}`$. This is the inverse of $`\alpha^N`$.
@@ -38,7 +38,7 @@ Consequently $`a(z)=\varepsilon K_\Lambda(z+z_0,z_0)/K_\Lambda(z,z_0)`$. The dis
 where $`w_0`$ is the distinguished point for precisely this $`\beta`$, and $`c`$ is the constant in Proposition 3.11. The divisor is
 
 ```math
- \operatorname{div}H_N = D-\phi^*([O']-[-w_0]).
+ \mathrm{div}(H_N) = D-\phi^*([O']-[-w_0]).
 ```
 
 Thus the terminal point obtained by descending $`D`$ is the negative of the required output. This identification holds in characteristic prime to $`2N`$: on the finite étale selected-root cover of the smooth modular base used in Decru §3.4, the algebraic $`H_N`$ is defined in every fibre. Its poles at $`-jP`$, $`2\le j\le N-1`$, are genuine (only the term $`T^j1`$ has a pole there), so it has no whole zero fibre. Its divisor, interpreted as a section with permitted poles, descends fibrewise to a single degree-one zero divisor as below. Equivalently the resulting section and Decru's section agree on the dense characteristic-zero fibre of the flat modular base, and hence agree everywhere by separatedness. Local coordinates on elliptic curves, or the finite étale zero fibre below, give regular sections throughout; a vanishing computational chart never changes the point.
@@ -56,13 +56,13 @@ For $`d\mid n`$, put $`k=n/d`$, $`V=kS`$, $`J=\langle V\rangle`$, and construct 
 We have $`T^kG=G`$. If $`U\notin J`$, then $`G(O)=1`$. At each $`-jV`$ with $`1\le j\lt d`$, the summand $`A_{kj}`$ has the unique simple pole there. The pole at $`U`$ has order at most one. It follows that
 
 ```math
- Z=\operatorname{div}G-D_C+\pi^*[O_1]
+ Z=\mathrm{div}(G)-D_C+\pi^*[O_1]
 ```
 
 is effective of degree $`d`$, and is $`J`$-invariant by $`T^kG=G`$. Translation acts freely and $`\pi`$ is étale, so $`Z=\pi^*[U_1]`$ for a single rational point. The divisor-class relation gives $`\hat\pi(U_1)=U`$, thus $`U_1\ne O_1`$. Deduce
 
 ```math
- \operatorname{div}G=D_C-\pi^*D_1,\qquad D_1=[O_1]-[U_1].
+ \mathrm{div}(G)=D_C-\pi^*D_1,\qquad D_1=[O_1]-[U_1].
 ```
 
 ### Step 3. Normalize the next multiplier
@@ -90,7 +90,7 @@ The terminal $`U_{\rm out}`$ therefore corresponds to the divisor of the origina
 
 At every later stage the composed dual takes $`U`$ to $`-P`$; its order is therefore divisible by $`N`$. After the first stage the residual kernel order is smaller than $`N`$, hence $`U\notin J`$. At the first proper stage it also holds since $`U=-P`$ has order $`N`$. If one uses a single stage $`d=N`$, there is the special overlap $`U=-P\in J`$. For the initial divisor the only term with a double pole at $`-P`$ is $`A_1`$, the only term with a pole at $`-jP`$ for $`2\le j\lt N`$ is $`A_j`$, and at $`O`$ the sum has value 1. These statements are obtained directly from $`\mathrm{div}(A_j)=[O]+[-(j+1)P]-[-P]-[-jP]`$, including the tangency for $`j=1`$ and the double zero at $`j=N-1`$. This again gives an effective degree-$`N`$ invariant divisor $`Z`$. In the proper-stage case collisions such as $`U=2jV`$ cannot occur since $`U\notin J`$. Characteristics 3 and small factors 2 and 3 require no division by those integers except the valid $`1/d`$ used below. Work with a general Weierstrass equation throughout.
 
-One explicit implementation model uses $`K(\beta)(C)=K(\beta)(x)[y]/(\text{Weierstrass relation})`$. Rational multiplication, translation by a known point, and cancellation use ordinary univariate arithmetic and gcds. If preferred, form a representative for $`D_C-\tau^*D_C`$ as the reciprocal Miller chord function for $`U,-S`$, whose divisor is $`[O]+[U-S]-[U]-[-S]`$; vertical lines and tangents have their usual definitions, or use rational linear algebra in a bounded-degree Riemann–Roch space. All constants are retained. Each binary power costs $`O(\log n)`$ field operations at bounded rational degree. $`G`$, the coordinates of the degree-$`d`$ isogeny, pullbacks and their common denominators all have degrees polynomial in $`d`$.
+One explicit implementation model uses $`K(\beta)(C)=K(\beta)(x)[y]/(W)`$. Here $`W`$ is the Weierstrass equation, written with all terms on one side. Rational multiplication, translation by a known point, and cancellation use ordinary univariate arithmetic and gcds. If preferred, form a representative for $`D_C-\tau^*D_C`$ as the reciprocal Miller chord function for $`U,-S`$, whose divisor is $`[O]+[U-S]-[U]-[-S]`$; vertical lines and tangents have their usual definitions, or use rational linear algebra in a bounded-degree Riemann–Roch space. All constants are retained. Each binary power costs $`O(\log n)`$ field operations at bounded rational degree. $`G`$, the coordinates of the degree-$`d`$ isogeny, pullbacks and their common denominators all have degrees polynomial in $`d`$.
 
 Compute the degree-$`d`$ effective divisor $`Z`$ with local orders or homogeneous divisor arithmetic, retaining the explicit additions and subtractions at $`O,U`$ and the points of $`J`$. For example, take the zero scheme of $`G`$ as a section of the line bundle $`\mathcal O(-D_C+\pi^*O_1)`$, instead of retaining the spurious zeros of its cleared affine denominator. Divisor arithmetic can alternatively use finite intersections and ideal quotients in affine projective charts and linear algebra; dimension is fixed and degrees are polynomial in $`d`$. No factorization or choice of a geometric zero is necessary. Its finite étale coordinate algebra $`B`$ has dimension $`d`$. The two coordinates of $`\pi`$ are regular on $`Z`$, because $`U_1\ne O_1`$. For either coordinate $`c`$ of $`\pi`$, $`\mathrm{Tr}_{B/K(\beta)}(c)/d`$ is its value at $`U_1`$. Thus coefficient-field operations of cost polynomial in $`d`$ recover both coordinates, even if $`Z`$ has no rational point. The case of a point at infinity in an intermediate computational chart is handled by its local coordinate or by switching the chart. Per stage the resulting bound is $`O(\log n)+d^{O(1)}`$ with the naive construction above, excluding one-time radicand and integer factorization. The more conservative statement at the top suffices.
 
