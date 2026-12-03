@@ -6,6 +6,14 @@ Given an elliptic curve $E$ and a point $P$ of exact order $N$, the algorithm co
 
 [Read the research note (PDF)](radical-isogeny-sqrt.pdf) · [Run a worked example](radical_step_usage.md) · [Benchmark data](measurements/pointed_native_measurements.jsonl)
 
+## Factored degrees and the chosen root
+
+With the factorization $N=\prod_i\ell_i$ supplied, a follow-up research note derives a full step using one chosen root and $\widetilde O(\sum_i\sqrt{\ell_i})$ additional field operations. It recovers the same signed $P'$ as the original formulas. For two comparable prime factors the bound is $\widetilde O(N^{1/4})$. For fixed smoothness bound $B$, a balanced strategy gives $O_B(\log N\,\log\log N)$. General prime degree retains the square-root bound.
+
+**复合次数更新。** 给定 $N$ 的素因子分解，每一层沿用同一个根指定的分支，最后得到规范商曲线和带符号的 $P'$。两个素因子大小相近时，域运算从平方根级降到四次根级。复杂度包括依赖输入的预处理，另计一次开根。
+
+[Derivation, code and worked example](factor_descent/README.md) · [Prior work and scope](factor_descent/PRIOR_ART.md) · [Reproducible timings](factor_descent/benchmark_512_results.jsonl)
+
 ## Research contributions
 
 The initial prompt asked OpenAI’s GPT-6.2 Astra to explore a problem involving elliptic curve isogenies. Astra developed the algorithm, drafted the proof, and wrote the code and tests. The repository includes a checker that compares the results with termwise evaluation and direct Vélu computations.
