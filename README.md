@@ -16,10 +16,10 @@ With the factorization $`N=\prod_i\ell_i`$ supplied, a follow-up research note d
 
 ## Finite fields and the complete selected-root output
 
-The [current research draft](selected-root-isogenies.md) consolidates the general-field proof and gives a finite-field reduction. If the selected root belongs to the explicitly represented working field $`k=\mathbb F_q`$, let $`P^+(m)`$ denote the largest prime factor of $`m\gt 1`$. Put
+The [current research draft](selected-root-isogenies.md) consolidates the general-field proof and gives a finite-field reduction. If the selected root belongs to the explicitly represented working field $`k=\mathbb F_q`$, let $`P^+(m)`$ denote the largest prime factor of $`m\gt 1`$, with $`P^+(1)=1`$. Put
 
 ```math
-G=\gcd(N,q-1),\qquad R=P^+(G),\qquad P^+(1)=1.
+G=\gcd(N,q-1),\qquad R=P^+(G).
 ```
 
 Combining calibrated descent with Robert's efficient isogeny representations gives an expected $`(1+\sqrt R)(\log q)^{O(1)}`$ **bit-operation** bound for the same complete signed output. This includes point counting and integer preprocessing; the residual degree need not be factored. The proof also obtains $`NG\mid\lvert E(k)\rvert`$ and $`G\le\sqrt q+1`$, hence a uniform $`q^{1/4}(\log q)^{O(1)}`$ bound on valid rational-root inputs. When $`G=1`$ the bound is polynomial in $`\log q`$.

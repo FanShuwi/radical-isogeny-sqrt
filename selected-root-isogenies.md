@@ -31,10 +31,10 @@ operations over the field containing the input and its root. Soft notation allow
 **Theorem 2.** Suppose the actual working field is explicitly represented as $`k=\mathbb F_q`$, of odd characteristic prime to $`N`$, and contains the selected root. Put
 
 ```math
-G=\gcd(N,q-1),\qquad R=P^+(G),\qquad P^+(1)=1.
+G=\gcd(N,q-1),\qquad R=P^+(G).
 ```
 
-Here $`P^+(G)`$ is the largest prime factor of $`G`$ when $`G\gt 1`$. The complete output is computable in expected
+Here $`P^+(G)`$ is the largest prime factor of $`G`$ when $`G\gt 1`$; set $`P^+(1)=1`$. The complete output is computable in expected
 
 ```math
 (1+\sqrt R)(\log q)^{O(1)}
@@ -44,15 +44,15 @@ bit operations, including point counting, integer preprocessing and construction
 
 ## The cocycle and the selected branch
 
-Put $`D=[O]-[-P]`$, $`\tau(Z)=Z+P`$, and
+Put $`D=[O]-[-P]`$ and let $`\tau`$ denote translation by $`P`$. Define the multiplier and the operator by
 
 ```math
-a(Z)=\alpha x(Z+P),\qquad Tf=a\tau^*f.
+a(Z)=\alpha x(Z+P),\qquad T(f)=a\,\tau^*f.
 ```
 
-Then $`\operatorname{div}(a)=D-\tau^*D`$ and $`T^N=\operatorname{id}`$. For the latter, the divisor of $`\prod_{i=0}^{N-1}x(Z+iP)`$ is zero. Its Laurent value at $`O`$ is $`-b^2\prod_{i=2}^{N-2}x(iP)`$, whose inverse is $`\alpha^N`$.
+Then $`\mathrm{div}(a)=D-\tau^*D`$ and $`T^N=\mathrm{id}`$. For the latter, the divisor of $`\prod_{i=0}^{N-1}x(Z+iP)`$ is zero. Its Laurent value at $`O`$ is $`-b^2\prod_{i=2}^{N-2}x(iP)`$, whose inverse is $`\alpha^N`$.
 
-Write $`A_j=T^j1`$. Its divisor is $`D-(\tau^j)^*D`$, of polar degree at most two. Store its exact scalar together with a reciprocal chord representative. The composition rule
+Write $`A_j=T^j(1)`$. Its divisor is $`D-(\tau^j)^*D`$, of polar degree at most two. Store its exact scalar together with a reciprocal chord representative. The composition rule
 
 ```math
 A_{i+j}(Z)=A_i(Z)A_j(Z+iP)
@@ -63,25 +63,26 @@ permits binary powering while retaining bounded degree.
 Decru's Kronecker distribution relation, using the supplied $`\alpha=-\beta`$, identifies the full trace $`H_N=\sum_{j=0}^{N-1}A_j`$ by
 
 ```math
-\operatorname{div}(H_N)
-=[O]-[-P]-\phi^*([O']-[-P'_\alpha]).
+\mathrm{div}(H_N)=D-\phi^*D',
 ```
 
-Over the complex numbers, express $`a`$ as the ratio of two translated Kronecker functions and apply Proposition 3.11. The same identification extends over the finite étale selected-root cover of the smooth modular base in §3.4. The trace has value 1 at $`O`$ and fixed permitted pole orders, and the descended divisor defines an algebraic point. Agreement with the characteristic-zero section therefore specializes in characteristic prime to $`2N`$. This step fixes which point, including its sign, corresponds to the original radical. The equation $`\widehat\phi(P')=P`$ alone allows all the branches. [1]
+where $`D'=[O']-[-P'_\alpha]`$. Over the complex numbers, express $`a`$ as the ratio of two translated Kronecker functions and apply Proposition 3.11. The same identification extends over the finite étale selected-root cover of the smooth modular base in §3.4. The trace has value 1 at $`O`$ and fixed permitted pole orders, and the descended divisor defines an algebraic point. Agreement with the characteristic-zero section therefore specializes in characteristic prime to $`2N`$. This step fixes which point, including its sign, corresponds to the original radical. The equation $`\widehat\phi(P')=P`$ alone allows all the branches. [1]
 
 ## A calibrated subgroup descent
 
-Maintain a curve $`C`$, a translation point $`S`$ of order $`n`$, a nonzero mark $`U`$, and a rational multiplier satisfying
+Maintain a curve $`C`$, a translation point $`S`$ of order $`n`$, a nonzero mark $`U`$, and a rational multiplier $`a`$. Write $`D_C=[O]-[U]`$ and let $`T=a\tau_S^*`$. The two identities to maintain are
 
 ```math
-D_C=[O]-[U],\quad\operatorname{div}(a)=D_C-\tau_S^*D_C,
-\quad(a\tau_S^*)^n=\operatorname{id}.
+\begin{aligned}
+\mathrm{div}(a) &= D_C-\tau_S^*D_C,\\[2pt]
+T^n &= \mathrm{id}.
+\end{aligned}
 ```
 
-Here $`\tau_S`$ is translation by $`S`$ and $`T=a\tau_S^*`$. Initially $`S=P`$ and $`U=-P`$. For $`d\mid n`$, put $`k=n/d`$, $`V=[k]S`$, and let $`\pi:C\to C_1`$ be the normalized quotient by $`\langle V\rangle`$. Set
+Here $`\tau_S`$ is translation by $`S`$. Initially $`S=P`$ and $`U=-P`$. For $`d\mid n`$, put $`k=n/d`$, $`V=[k]S`$, and let $`\pi:C\to C_1`$ be the normalized quotient by $`\langle V\rangle`$. Set
 
 ```math
-Q_d=\sum_{j=0}^{d-1}T^{kj}1.
+Q_d=\sum_{j=0}^{d-1}T^{kj}(1).
 ```
 
 It satisfies $`T^kQ_d=Q_d`$ and $`Q_d(O)=1`$. For a proper first step $`U`$ is outside this kernel. Later the mark has original order $`N`$, whereas the residual kernel has smaller order, so the same condition holds.
@@ -89,17 +90,19 @@ It satisfies $`T^kQ_d=Q_d`$ and $`Q_d(O)=1`$. For a proper first step $`U`$ is o
 The divisor
 
 ```math
-Z_d=\operatorname{div}(Q_d)-D_C+\pi^*[O_1]
+Z_d=\mathrm{div}(Q_d)-D_C+\pi^*[O_1]
 ```
 
 is effective of degree $`d`$. Its effectivity follows from the simple poles of the summands, their value at $`O`$, and the permitted pole at $`U`$. The cocycle relation makes it kernel-invariant. Since the kernel acts freely, $`Z_d=\pi^*[U_1]`$ for one rational point $`U_1`$. Consequently
 
 ```math
-\operatorname{div}(Q_d)=D_C-\pi^*([O_1]-[U_1]),\qquad
-\widehat\pi(U_1)=U.
+\begin{aligned}
+\mathrm{div}(Q_d)&=D_C-\pi^*D_1,\\[2pt]
+\widehat\pi(U_1)&=U,
+\end{aligned}
 ```
 
-If the initial step uses $`d=N`$, there is an overlap at $`U=-P`$. The summand $`A_1`$ has the unique double pole there, the other kernel poles occur in their own summands, and $`Q_d(O)=1`$. The same divisor argument applies with these multiplicities.
+where $`D_1=[O_1]-[U_1]`$. If the initial step uses $`d=N`$, there is an overlap at $`U=-P`$. The summand $`A_1`$ has the unique double pole there, the other kernel poles occur in their own summands, and $`Q_d(O)=1`$. The same divisor argument applies with these multiplicities.
 
 If another layer remains, define its exact multiplier $`a_{\mathrm{next}}`$ by
 
@@ -107,17 +110,17 @@ If another layer remains, define its exact multiplier $`a_{\mathrm{next}}`$ by
 \pi^*a_{\mathrm{next}}=a\frac{Q_d\circ\tau_S}{Q_d}.
 ```
 
-The right side is kernel-invariant, and
+The right side is kernel-invariant. Write $`T_1=a_{\mathrm{next}}\tau_{\pi(S)}^*`$. Then
 
 ```math
-T(Q_d\pi^*f)=Q_d\pi^*(a_{\mathrm{next}}\tau_{\pi(S)}^*f).
+T(Q_d\,\pi^*f)=Q_d\,\pi^*(T_1(f)).
 ```
 
 It follows that
 
 ```math
-\sum_{j=0}^{n-1}T^j1
-=Q_d\pi^*\left(\sum_{i=0}^{k-1}(a_{\mathrm{next}}\tau_{\pi(S)}^*)^i1\right).
+\sum_{j=0}^{n-1}T^j(1)
+=Q_d\,\pi^*\!\left(\sum_{i=0}^{k-1}T_1^i(1)\right).
 ```
 
 Thus a tower computes the original selected branch.
@@ -132,10 +135,10 @@ The normalized map preserves the linear term of the local parameter. At a proper
 
 ## Recovering the signed point
 
-Let $`\delta`$ be the invariant derivation, so $`\delta x=2y+a_1x+a_3`$. Let $`\pi`$ be a normalized Vélu quotient, retaining $`a_1,a_2,a_3`$ on its target, and let $`A,B`$ be nonzero points on the source and target, respectively. If a rational function $`Q`$ satisfies
+Let $`\delta`$ be the invariant derivation and write $`v=\delta x=2y+a_1x+a_3`$. On the target, write $`v_1=2y_1+a_1x_1+a_3`$. Let $`\pi`$ be a normalized Vélu quotient, retaining $`a_1,a_2,a_3`$ on its target, and let $`A,B`$ be nonzero points on the source and target, respectively. Write $`D_A=[O]-[-A]`$ and $`D_B=[O_1]-[-B]`$. If a rational function $`Q`$ satisfies
 
 ```math
-\operatorname{div}(Q)=[O]-[-A]-\pi^*([O_1]-[-B]),\quad Q(O)=1,
+\mathrm{div}(Q)=D_A-\pi^*D_B,\qquad Q(O)=1,
 ```
 
 then, putting $`L=\delta Q/Q`$,
@@ -143,14 +146,13 @@ then, putting $`L=\delta Q/Q`$,
 ```math
 \begin{aligned}
 x_1(B)&=x(A)-(\delta L)(O),\\[2pt]
-2y_1(B)+a_1x_1(B)+a_3
-  &=2y(A)+a_1x(A)+a_3-(\delta^2L)(O).
+v_1(B)&=v(A)-(\delta^2L)(O).
 \end{aligned}
 ```
 
 Use $`A=-U,B=-U_1`$ in the descent. Three local invariant derivatives therefore recover the exact signed point.
 
-For an algebraic proof, if $`\operatorname{div}(Q)=\sum n_V[V]`$, one has
+For an algebraic proof, if $`\mathrm{div}(Q)=\sum n_V[V]`$, one has
 
 ```math
 \delta(\delta Q/Q)(Z)=-\sum_V n_Vx(Z-V).
@@ -168,24 +170,26 @@ Because $`\ker\psi=\langle[B]P\rangle`$, these imply $`[N]M=O`$. Its dual image 
 
 ## The cost of a layer
 
-For translation by $`V`$ of order $`d`$, write $`B_j=T^{kj}1`$ for its calibrated cocycle powers. Set $`m=\lfloor\sqrt d\rfloor`$ and form the baby sum $`Q_m=\sum_{j=0}^{m-1}B_j`$. Each summand has polar degree at most two. A balanced denominator tree constructs
+For translation by $`V`$ of order $`d`$, write $`B_j=T^{kj}(1)`$ for its calibrated cocycle powers. Set $`m=\lfloor\sqrt d\rfloor`$ and form the baby sum $`W_m=\sum_{j=0}^{m-1}B_j`$. Each summand has polar degree at most two. A balanced denominator tree constructs
 
 ```math
-Q_m=\frac{F(x)+yG(x)}{C(x)}
+W_m=\frac{F(x)+yG(x)}{C(x)}
 ```
 
 with degrees $`O(m)`$ in soft $`O(m)`$ operations. At each tree node the degrees are at most a constant times its number of leaves, and the translations used in construction have bounded degree.
 
-For $`s=\lfloor d/m\rfloor`$, the complete sum is
+Let $`s=\lfloor d/m\rfloor`$ and $`Z_r=Z+[rm]V`$. With the tail on the second line, the complete sum is
 
 ```math
-Q_d(Z)=\sum_{r=0}^{s-1}B_{rm}(Z)\,Q_m(Z+[rm]V)
-       +\sum_{j=sm}^{d-1} B_j(Z).
+\begin{aligned}
+Q_d(Z)&=\sum_{r=0}^{s-1}B_{rm}(Z)\,W_m(Z_r)\\[2pt]
+&\quad+\sum_{j=sm}^{d-1}B_j(Z).
+\end{aligned}
 ```
 
 Polynomial multipoint evaluation gives a fixed-order jet at all $`O(d/m)`$ block centers in soft $`O(m+d/m)`$ operations. At $`O`$, noninitial $`B_{rm}`$ vanish, so two derivatives of the baby sum suffice for the third derivative of a block. A constant number of columns also supplies $`Q_d(S)`$.
 
-The common baby denominator is supported at its baby abscissas and at $`x(U)`$. By their index ranges, noninitial full giant blocks avoid all baby points and their negatives. A column shifted by $`S`$ belongs to a disjoint kernel coset. At most two centers per column meet $`x(U)`$. These exceptional blocks, the initial block and the tail can be evaluated directly in total $`O(m)`$ work. Reduced representatives and bounded-order Laurent expansions give the same bound in small odd characteristic, using Hasse coefficients instead of factorial division.
+The common baby denominator is supported at its baby abscissas and at $`x(U)`$. The head $`[rm]V`$ of any noninitial full block avoids the points $`\pm[j]V`$ for $`1\le j\lt m`$, since $`m\le rm\le d-m`$. At a proper stage, where $`Q_d(S)`$ is needed, the column shifted by $`S`$ lies in the disjoint coset $`S+\langle V\rangle`$. At most two centers per column meet $`x(U)`$. These exceptional blocks, the initial block and the tail can be evaluated directly in total $`O(m)`$ work. Reduced representatives and bounded-order Laurent expansions give the same bound in small odd characteristic, using Hasse coefficients instead of factorial division.
 
 The normalized quotient coefficients and $`\pi(S)`$ can be obtained by the existing square-root organization of Vélu sums. Apply the baby-sum and multipoint method to unweighted $`x,y`$, then recover the quotient coefficients from its equation at infinity while preserving $`a_1,a_2,a_3`$. The construction of ordinary square-root Vélu is established work. [3]
 
@@ -198,69 +202,91 @@ Preparing translation by $`[n/d]S`$ costs $`O(\log n)`$ bounded-degree cocycle o
 **Proof.** Put $`h=K/B`$. Since $`2-t\equiv1-q\pmod B`$, choose
 
 ```math
-k_0\equiv(1-h)(2-t)^{-1}\pmod B,\qquad m_0=1+Bk_0.
+k_0\equiv(1-h)(2-t)^{-1}\pmod B.
 ```
 
-Sample $`z`$ uniformly modulo $`pK`$, and set $`m=m_0+B^2z`$, until
+Set $`m_0=1+Bk_0`$. Sample $`z`$ uniformly modulo $`pK`$, and set $`m=m_0+B^2z`$, until
 
 ```math
-m\not\equiv 0\pmod p,\qquad m\not\equiv t\pmod p,\qquad\gcd(m-q,K)=1.
+\begin{gathered}
+m\not\equiv 0\pmod p,\qquad m\not\equiv t\pmod p,\\[2pt]
+\gcd(m-q,K)=1.
+\end{gathered}
 ```
 
 For primes dividing $`B`$, $`m-q\equiv1-q`$ is already a unit. For the other primes dividing $`K`$, its reduction is uniform and excludes one residue. The characteristic excludes at most two residues, leaving at least one third. Thus the probability is at least $`\varphi(K)/(3K)`$. If $`K`$ has $`w`$ distinct prime divisors, ordering them gives
 
 ```math
-\frac{\varphi(K)}K\ge\prod_{i=1}^w\frac{i}{i+1}
-=\frac1{w+1}\ge\frac1{1+\log_2K}.
+\begin{aligned}
+\frac{\varphi(K)}{K}&\ge\prod_{i=1}^w\frac{i}{i+1}\\[2pt]
+&=\frac1{w+1}\ge\frac1{1+\log_2K}.
+\end{aligned}
 ```
 
 The expected number of trials is at most $`3(1+\log_2K)`$, without factoring $`K`$.
 
-For $`\pi_q`$ the Frobenius, the directly evaluable endomorphism $`\gamma=[m]-\pi_q`$ has degree
+Let $`u=(m-1)/B`$ and let $`\pi_q`$ be the Frobenius. The directly evaluable endomorphism $`\gamma=[m]-\pi_q`$ has degree
 
 ```math
 \begin{aligned}
 \deg\gamma &= m^2-tm+q=BH,\\[2pt]
-H &= h+(2-t)k+Bk^2\equiv1\pmod B,
-\qquad k=(m-1)/B.
+H &= h+(2-t)u+Bu^2\\[2pt]
+  &\equiv 1\pmod B.
 \end{aligned}
 ```
 
-The characteristic conditions make this degree prime to $`p`$, and $`\gcd(B,H)=1`$. The sizes of the integers have $`O(\log q)`$ bits. Coprime splitting and dual computation yield compatible maps
+The characteristic conditions make this degree prime to $`p`$, and $`\gcd(B,H)=1`$. The sizes of the integers have $`O(\log q)`$ bits. Coprime splitting and dual computation yield $`\gamma=\chi\circ\phi_B`$ with
 
 ```math
-\gamma=\chi\circ\phi_B,\qquad\deg\phi_B=B,\quad\deg\chi=H.
+\deg\phi_B=B,\qquad\deg\chi=H.
 ```
 
-The $`B`$-primary kernel has order $`B`$ and contains $`S`$, identifying the desired factor. Normalize the intermediate curve, adjusting both factors and the returned point consistently. For
+The $`B`$-primary kernel has order $`B`$ and contains $`S`$, identifying the desired factor. Normalize the intermediate curve, adjusting both factors and the returned point consistently. Given $`M\in C(k)`$, take
 
 ```math
-e\equiv(m-q)^{-1}\pmod K,\qquad R=\widehat\chi([e]M),\quad M\in C(k),
+\begin{aligned}
+e&\equiv(m-q)^{-1}\pmod K,\\[2pt]
+R&=\widehat\chi([e]M).
+\end{aligned}
 ```
 
-one has
+Then
 
 ```math
-\widehat\phi_B(R)=([m]-\widehat\pi_q)([e]M)=M,
+\begin{aligned}
+\widehat\phi_B(R)&=([m]-\widehat\pi_q)([e]M)\\[2pt]
+&=M,
+\end{aligned}
 ```
 
 because $`\widehat\pi_q M=[q]M`$. The dual kernel is the Cartier dual of a constant cyclic group, hence isomorphic to $`\mu_B`$. Its rational kernel is trivial. This proves uniqueness. Schoof point counting and the cited representation algorithms supply the complexity. Neither $`H`$ nor $`K`$ is factored. ∎
 
-For normalization in characteristic 3, use completed-square models and evaluate at a formal point near infinity. If the arbitrary factor has coordinate pullbacks $`X_0=cx+d+O(1/x)`$, $`Y_0=ey+\cdots`$, then $`e^2=c^3`$ and
+For normalization in characteristic 3, complete the square on both curves. Write $`Y=y+(a_1x+a_3)/2`$ on the source and use $`X_0,Y_0`$ for the corresponding target coordinates. For the separable factor $`f_1`$ and a local parameter $`t_{\mathrm{loc}}`$ at the source origin, the pullbacks have expansions
 
 ```math
-X=(X_0-d)/c,\qquad Y=Y_0/e
+\begin{aligned}
+f_1^*X_0&=cx+d+O(1/x),\\[2pt]
+f_1^*Y_0&=\lambda Y+O(t_{\mathrm{loc}}^{-1}),
+\end{aligned}
 ```
 
-gives the normalized map. The constant translation must be removed even when the differential multiplier is one. Fixed Laurent precision is enough. Finite-algebra evaluation is available from [2]. Precompose the companion factor by the inverse change to preserve the exact composition.
+with $`\lambda^2=c^3`$ and $`c\lambda\ne0`$. Use the target coordinates
+
+```math
+X=(X_0-d)/c,\qquad Y'=Y_0/\lambda.
+```
+
+This restores the normalized differential and removes the constant translation in the abscissa, even if the differential multiplier was already one. Then return to the original long Weierstrass convention. Fixed Laurent precision suffices to determine $`c,d,\lambda`$ by finite-algebra evaluation [2]. Precompose the companion factor by the inverse change to preserve the composition.
 
 ## Proof of the finite-field theorem
 
-Let $`A`$ contain the full prime power of each prime in $`N`$ that divides $`q-1`$, and put $`B=N/A`$. Thus $`\gcd(A,B)=1`$ and $`\gcd(B,q-1)=1`$. Calibrated descent through the $`A`$-part gives
+Let $`A`$ contain the full prime power of each prime in $`N`$ that divides $`q-1`$, and put $`B=N/A`$. Thus $`\gcd(A,B)=1`$ and $`\gcd(B,q-1)=1`$. Calibrated descent through the $`A`$-part gives a map $`\psi:E\to C`$ and points $`S,M`$ satisfying
 
 ```math
-\psi:E\to C,\quad S=\psi(P),\quad
-\widehat\psi(M)=P,\quad[A]M=S.
+\begin{aligned}
+S&=\psi(P)=[A]M,\\[2pt]
+\widehat\psi(M)&=P.
+\end{aligned}
 ```
 
 The point $`S`$ has order $`B`$, and $`M`$ has order $`N`$. When $`B\gt 1`$, apply the lemma. Its unique rational inverse must agree with the remaining selected-root continuation. If $`A=1`$, take $`S=M=P`$. If $`B=1`$, the calibrated descent is already complete. The resulting order-$`N`$ point determines the Tate change with a constant amount of arithmetic.

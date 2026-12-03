@@ -8,15 +8,15 @@ python radical_step.py 2907043 2494072 2881900 47
 python radical_step.py --self-test
 ```
 
-The four inputs are $`p,b,c,N`$, in that order. They specify the pointed curve
+The four inputs are $`p,b,c,N`$, in that order. They specify the curve
 
 ```math
-E_{b,c}:\quad y^2+(1-c)xy-by=x^3-bx^2,\qquad P=(0,0).
+E_{b,c}:\quad y^2+(1-c)xy-by=x^3-bx^2.
 ```
 
-The point must have exact order $`N\ge4`$ over $`\mathbb F_p`$, with $`p`$ an odd prime not dividing $`N`$. The code verifies smoothness and exact order; order validation factors $`N`$. Callers with validated inputs can pass `validate=False` to exclude validation from measurements.
+Its marked point $`P=(0,0)`$ must have exact order $`N\ge4`$ over $`\mathbb F_p`$, with $`p`$ an odd prime not dividing $`N`$. The code verifies smoothness and exact order; order validation factors $`N`$. Callers with validated inputs can pass `validate=False` to exclude validation from measurements.
 
-The example computes a quotient with Weierstrass coefficients `[25144, 412971, 412971, 1527426, 1459983]` in the order $`(a_1,a_2,a_3,a_4,a_6)`$. The distinguished point is `[339368, 509967]`. The change $`(u,r,s,t)=(2390849,339368,2185025,509967)`$ sends the next Tate model to this quotient by
+The example computes a quotient with Weierstrass coefficients `[25144, 412971, 412971, 1527426, 1459983]` in the order $`(a_1,a_2,a_3,a_4,a_6)`$. The distinguished point $`(r,t)=(339368,509967)`$ gives the translation, and the other two parameters are $`u=2390849`$ and $`s=2185025`$. The change from the next Tate model to this quotient is
 
 ```math
 x=u^2 X+r,\qquad y=u^3 Y+s u^2 X+t.
