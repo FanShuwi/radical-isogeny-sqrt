@@ -1,32 +1,32 @@
 # Square-root evaluation of a radical isogeny step
 
-Given an elliptic curve $E$ and a point $P$ of exact order $N$, the algorithm computes the quotient $E'=E/\langle P\rangle$ and the next kernel generator $P'$ selected by an $N$th root. The dual isogeny sends $P'$ back to $P$, so the output pair can be used for the next step. By evaluating Decru's five sums of prefix products in blocks, one step takes one root extraction and $\widetilde O(\sqrt N)$ additional field operations, including input-dependent preprocessing. The note gives the field assumptions and proof. The Python implementation handles odd prime fields when the chosen root lies in the base field.
+Given an elliptic curve $`E`$ and a point $`P`$ of exact order $`N\ge4`$, in characteristic zero or positive characteristic not dividing $`2N`$, the algorithm computes the quotient $`E'=E/\langle P\rangle`$ and the next kernel generator $`P'`$ selected by a particular root $`\alpha`$ of the degree-$`N`$ radical equation. The dual isogeny sends $`P'`$ back to $`P`$, so the output pair can be used for the next step. By evaluating Decru's five sums of prefix products in blocks, one step takes one root extraction and $`\widetilde O(\sqrt N)`$ additional field operations, including input-dependent preprocessing. The note gives the field assumptions and proof. The single-block Python implementation handles odd prime fields when the chosen root lies in the base field.
 
-**中文摘要。** 给定椭圆曲线 $E$ 和恰好 $N$ 阶的点 $P$，选定一个 $N$ 次根，算法便可算出商曲线 $E'$ 和该分支对应的下一步核生成元 $P'$。输出的曲线与点可以直接用于下一步。算法对 Decru 公式中的五个前缀积之和分块求值，将一次开根以外的域运算降至 $\widetilde O(\sqrt N)$，其中已计入依赖输入的预处理。
+**中文摘要。** 给定椭圆曲线 $`E`$ 和恰好 $`N`$ 阶的点 $`P`$（$`N\ge4`$，域的特征为零或不整除 $`2N`$），选定一个 $`N`$ 次根，算法便可算出商曲线 $`E'`$ 和该分支对应的下一步核生成元 $`P'`$。输出的曲线与点可以直接用于下一步。算法对 Decru 公式中的五个前缀积之和分块求值，将一次开根以外的域运算降至 $`\widetilde O(\sqrt N)`$，其中已计入依赖输入的预处理。
 
 [Initial square-root note (PDF)](radical-isogeny-sqrt.pdf) · [Run a worked example](radical_step_usage.md) · [Benchmark data](measurements/pointed_native_measurements.jsonl)
 
 ## Factored degrees and the chosen root
 
-With the factorization $N=\prod_i\ell_i$ supplied, a follow-up research note derives a full step using one chosen root and $\widetilde O(\sum_i\sqrt{\ell_i})$ additional field operations. It recovers the same signed $P'$ as the original formulas. For two comparable prime factors the bound is $\widetilde O(N^{1/4})$. For fixed smoothness bound $B$, a balanced strategy gives $O_B(\log N\,\log\log N)$. General prime degree retains the square-root bound.
+With the factorization $`N=\prod_i\ell_i`$ supplied, a follow-up research note derives a full step using one chosen root and $`\widetilde O(\sum_i\sqrt{\ell_i})`$ additional field operations. It recovers the same signed $`P'`$ as the original formulas. For two comparable prime factors the bound is $`\widetilde O(N^{1/4})`$. For fixed smoothness bound $`B`$, a balanced strategy gives $`O_B(\log N\,\log\log N)`$. General prime degree retains the square-root bound.
 
-**复合次数更新。** 给定 $N$ 的素因子分解，每一层沿用同一个根指定的分支，最后得到规范商曲线和带符号的 $P'$。两个素因子大小相近时，域运算从平方根级降到四次根级。复杂度包括依赖输入的预处理，另计一次开根。
+**复合次数更新。** 给定 $`N`$ 的素因子分解，每一层沿用同一个根指定的分支，最后得到规范商曲线和带符号的 $`P'`$。两个素因子大小相近时，域运算从平方根级降到四次根级。复杂度包括依赖输入的预处理，另计一次开根。
 
 [Derivation, code and worked example](factor_descent/README.md) · [Prior work and scope](factor_descent/PRIOR_ART.md) · [Reproducible timings](factor_descent/benchmark_512_results.jsonl)
 
 ## Finite fields and the complete selected-root output
 
-The [current research draft](selected-root-isogenies.md) consolidates the general-field proof and gives a finite-field reduction. If the selected root belongs to the explicitly represented working field $k=\mathbb F_q$, put
+The [current research draft](selected-root-isogenies.md) consolidates the general-field proof and gives a finite-field reduction. If the selected root belongs to the explicitly represented working field $`k=\mathbb F_q`$, let $`P^+(m)`$ denote the largest prime factor of $`m\gt 1`$. Put
 
-$$
+```math
 G=\gcd(N,q-1),\qquad R=P^+(G),\qquad P^+(1)=1.
-$$
+```
 
-Combining calibrated descent with Robert's efficient isogeny representations gives an expected $(1+\sqrt R)(\log q)^{O(1)}$ **bit-operation** bound for the same complete signed output. This includes point counting and integer preprocessing; the residual degree need not be factored. The proof also obtains $NG\mid\lvert E(k)\rvert$ and $G\le\sqrt q+1$, hence a uniform $q^{1/4}(\log q)^{O(1)}$ bound on valid rational-root inputs. When $G=1$ the bound is polynomial in $\log q$.
+Combining calibrated descent with Robert's efficient isogeny representations gives an expected $`(1+\sqrt R)(\log q)^{O(1)}`$ **bit-operation** bound for the same complete signed output. This includes point counting and integer preprocessing; the residual degree need not be factored. The proof also obtains $`NG\mid\lvert E(k)\rvert`$ and $`G\le\sqrt q+1`$, hence a uniform $`q^{1/4}(\log q)^{O(1)}`$ bound on valid rational-root inputs. When $`G=1`$ the bound is polynomial in $`\log q`$.
 
 The polynomial-time horizontal-isogeny machinery is established work of Robert and Page–Robert. The [claim-by-claim comparison](PRIOR_ART.md) explains the overlap and the proposed additional branch-preserving reduction. The general high-dimensional splitting subroutine is cited, **not implemented or benchmarked here**. Its polynomial exponents can be large. The existing native timings above concern the square-root evaluator, not this finite-field theorem.
 
-**有限域更新，2026-12-04。** 最新稿将完整带符号输出的理论成本进一步归约到 $\gcd(N,q-1)$ 的最大素因子。一般域上的指定根分层算法与有限域上的高维同源归约分别计费。文献对照明确标注前人的水平同源算法；复现程序独立核对分支、对偶和归约恒等式，尚未实现一般高维子程序。
+**有限域更新，2026-12-04。** 最新稿将完整带符号输出的理论成本进一步归约到 $`\gcd(N,q-1)`$ 的最大素因子。一般域上的指定根分层算法与有限域上的高维同源归约分别计费。文献对照明确标注前人的水平同源算法；复现程序独立核对分支、对偶和归约恒等式，尚未实现一般高维子程序。
 
 [Current proof](selected-root-isogenies.md) · [Literature assessment](PRIOR_ART.md) · [Reproduction guide and source archive](REPRODUCE.md)
 
@@ -68,7 +68,7 @@ taskset -c 3 ./radical_pointed_paired 5 < measurements/csidh512_fixtures.txt
 taskset -c 3 ./radical_pointed_paired 5 < measurements/native512_fixtures.txt
 ```
 
-On machines with a different CPU affinity mask, choose an available core. Fixture columns are N, p, b, c. The paired program implements Decru 2026/2661 Algorithms 1 and 2 on odd-order inputs and the blocked algorithm on the same inputs. Both compute one root and convert their projective or moment outputs to the same seven field elements b′, c′, r, t, u, s, α. Their affine distinguished point is (r,t). The driver checks the common output in each repetition, alternates the timed order, and prints each timing and the common output. The medians, individual times, inputs and outputs for all 14 fixtures are preserved in `measurements/pointed_native_measurements.jsonl`. Timings depend on machine and build.
+On machines with a different CPU affinity mask, choose an available core. Fixture columns are $`N,p,b,c`$, in that order. The paired program implements Decru 2026/2661 Algorithms 1 and 2 on odd-order inputs and the blocked algorithm on the same inputs. Both compute one root and convert their projective or moment outputs to the same seven field elements $`(b',c',r,t,u,s,\alpha)`$. Their affine distinguished point is $`(r,t)`$. The driver checks the common output in each repetition, alternates the timed order, and prints each timing and the common output. The medians, individual times, inputs and outputs for all 14 fixtures are preserved in `measurements/pointed_native_measurements.jsonl`. Timings depend on machine and build.
 
 ## Additional scalar comparison
 

@@ -4,9 +4,9 @@ Literature assessment completed 4 December 2026. This compares mathematical cont
 
 ## The problem being compared
 
-The input is a smooth Tate curve with a point $P=(0,0)$ of exact order $N\ge4$, in characteristic prime to $2N$, and one particular root $\alpha=-\beta$ in Decru's convention. The output is the normalized Vélu codomain, the **same signed point** $P'_\alpha$, its next Tate parameters and coordinate change. Producing some point with $\widehat\phi(P')=P$, or only the quotient's $j$-invariant, is a different output specification. Root extraction and integer factorization are charged where required. An expanded degree-$N$ rational map is excluded.
+The input is a smooth Tate curve with a point $`P=(0,0)`$ of exact order $`N\ge4`$, in characteristic prime to $`2N`$, and one particular root $`\alpha=-\beta`$ in Decru's convention. The output is the normalized Vélu codomain, the **same signed point** $`P'_\alpha`$, its next Tate parameters and coordinate change. Producing some point with $`\widehat\phi(P')=P`$, or only the quotient's $`j`$-invariant, is a different output specification. Root extraction and integer factorization are charged where required. The output excludes an expanded rational map of degree $`N`$.
 
-The [current note](selected-root-isogenies.md) states a general-field bound $\widetilde O(\log^2 N+\sum_i\sqrt{d_i})$ for a supplied decomposition $N=\prod_i d_i$, and an expected finite-field bit bound $(1+\sqrt R)(\log q)^{O(1)}$, where $R=P^+(\gcd(N,q-1))$. The latter uses established high-dimensional isogeny algorithms. Here $q$ is the size of the actual working field containing the selected root.
+The [current note](selected-root-isogenies.md) states a general-field bound $`\widetilde O(\log^2 N+\sum_i\sqrt{d_i})`$ for a supplied decomposition $`N=\prod_i d_i`$, and an expected finite-field bit bound $`(1+\sqrt R)(\log q)^{O(1)}`$, where $`R=P^+(\gcd(N,q-1))`$. Here $`P^+(m)`$ is the largest prime factor of $`m\gt 1`$, with $`P^+(1)=1`$. The latter uses established high-dimensional isogeny algorithms. Here $`q`$ is the size of the actual working field containing the selected root.
 
 ## What is inherited and what is added
 
@@ -14,14 +14,14 @@ The [current note](selected-root-isogenies.md) states a general-field bound $\wi
 | --- | --- | --- |
 | One radical labels the next kernel point, which is a preimage under the dual | Castryck–Decru–Vercauteren [1]; Decru [2] | Established problem and correspondence. No priority claim. |
 | Quotient curve and forward point images in square-root degree cost | Bernstein–De Feo–Leroux–Smith [4] | Established square-root Vélu. The claim here additionally requires the exact radical-selected signed dual preimage. |
-| Evaluate the complete selected-root step in $\widetilde O(\sqrt N)$ additional field operations | Decru [2,3] gives all-degree formulas with linear arithmetic cost | No same-output, same-cost algorithm located. The contribution is their fast evaluation with input-dependent preprocessing included. |
+| Evaluate the complete selected-root step in $`\widetilde O(\sqrt N)`$ additional field operations | Decru [2,3] gives all-degree formulas with linear arithmetic cost | No same-output, same-cost algorithm located. The contribution is their fast evaluation with input-dependent preprocessing included. |
 | Preserve one original radical through a factor chain and achieve the sum-of-square-roots bound | Decru [2, §6] already discusses composite-degree radical steps; ordinary factor chains and balanced schedules are standard | No earlier explicit full selected-root bound located. The proposed addition is the calibrated subgroup trace, signed jet readout and exact scalar update. |
 | Interpret a radical as a theta/cubical lift and relate it to an isogeny fiber | Robert [5,6] | Established geometry. Neither the correspondence nor the abstract use of a scalar lift is a contribution of this work. |
-| Unique rational radical and horizontal ideal when $\gcd(N,q-1)=1$ | [1, §5.1, Lemma 8] | Already explicit in 2020. Not a new finite-field discovery. |
+| Unique rational radical and horizontal ideal when $`\gcd(N,q-1)=1`$ | [1, §5.1, Lemma 8] | Already explicit in 2020. Not a new finite-field discovery. |
 | Polynomial-time horizontal quotient algorithms | Robert [7, Example 6.14]; Page–Robert [8, §6] | Established machinery. The latter assumes a supplied degree factorization and the stated horizontal setting. These results substantially overlap the unmarked special cases of our finite-field theorem. |
 | Residual quotient without factoring its composite degree, and inverse dual on all rational points | [7, Propositions 6.4, 6.11] supplies the splitting and dual operations | The explicit shift, sampling bound and rational-group inverse are a reduction using those theorems. No earlier identical construction located. Treat it as an application and extension of their machinery. |
-| A full chosen-branch algorithm with cost controlled by $P^+(\gcd(N,q-1))$ | Combine [7,8] with partial selected-root descent and bounded integer-factor searches [9] | No identical end-to-end statement located. The proposed contribution is this combination with preprocessing, normalization and root-field costs made explicit. |
-| General ascending or repeated-eigenvalue kernels | [7, Example 6.14]; Galbraith–Gilchrist–Robert [10] | Our polynomial residual reduction requires the degree to be coprime to $q-1$. It does not establish a polynomial-time solution for the excluded kernels, or a lower bound for other algorithms. |
+| A full chosen-branch algorithm with cost controlled by $`P^+(\gcd(N,q-1))`$ | Combine [7,8] with partial selected-root descent and bounded integer-factor searches [9] | No identical end-to-end statement located. The proposed contribution is this combination with preprocessing, normalization and root-field costs made explicit. |
+| General ascending or repeated-eigenvalue kernels | [7, Example 6.14]; Galbraith–Gilchrist–Robert [10] | Our polynomial residual reduction requires the degree to be coprime to $`q-1`$. It does not establish a polynomial-time solution for the excluded kernels, or a lower bound for other algorithms. |
 
 In particular, the finite-field theorem should not be advertised as the first polynomial-time algorithm for horizontal isogenies, or as a new high-dimensional splitting algorithm. The strongest originality case is the concrete complete selected-root evaluator and its factor-sensitive analysis. The finite-field theorem is a second, explicitly attributed reduction.
 
@@ -29,7 +29,7 @@ In particular, the finite-field theorem should not be advertised as the first po
 
 Kunzweiler et al., *Radical 2-isogenies and cryptographic hash functions in dimensions 1, 2 and 3*, §§4.1 and 4.3, gives concrete 4- and 8-isogeny precedents and discusses extension to higher powers of two. [Author-hosted paper](https://www.math.u-bordeaux.fr/~damienrobert/pro/publications/articles/thetaCGL.pdf).
 
-Pribanić, *Radical isogenies and modular curves*, treats modular interpretations and a question about $X_0(N)$, rather than the end-to-end asymptotic evaluation bound claimed here. [arXiv:2210.12840](https://arxiv.org/abs/2210.12840).
+Pribanić, *Radical isogenies and modular curves*, treats modular interpretations and a question about $`X_0(N)`$, rather than the end-to-end asymptotic evaluation bound claimed here. [arXiv:2210.12840](https://arxiv.org/abs/2210.12840).
 
 Udovenko, *Cyclic isogeny walks on genus-zero modular curves*, ePrint 2026/2589, organizes small-degree modular and radical representations. Its stated scope differs from arbitrary-degree selected-root evaluation. [Paper](https://opencryptology.org/2026/2589).
 
@@ -45,7 +45,7 @@ The conclusion is that the stated concrete improvements appear distinguishable f
 
 ## Reproducibility and implementation scope
 
-The [reproduction package](REPRODUCE.md) checks the branch and reductions with direct formulas, division fibers and independently reconstructed rational dual maps. It contains no implementation or benchmark of the general high-dimensional splitting subroutine. The running prototype for a full selected-root step has a prime-field entry point in characteristic at least 5; the broader characteristic statements rely on the algebraic proofs and separate characteristic-3 checks. The finite-field bit bound includes point counting and integer preprocessing. Its polynomial factors can be large and do not imply a practical speed-up at cryptographic parameter sizes.
+The [reproduction package](REPRODUCE.md) checks the branch and reductions with direct formulas, division fibers and independently reconstructed rational dual maps. It contains no implementation or benchmark of the general high-dimensional splitting subroutine. The factored evaluator accepts prime fields of characteristic at least 5. The single-block evaluator also accepts characteristic 3. The general-field statements rely on the proofs; the archive includes separate characteristic-3 normalization checks. The finite-field bit bound includes point counting and integer preprocessing. Its polynomial factors can be large and do not imply a practical speed-up at cryptographic parameter sizes.
 
 ## Primary references
 

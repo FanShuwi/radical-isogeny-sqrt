@@ -24,10 +24,10 @@ The [recorded verification output](VERIFICATION.txt) comes from a fresh extracti
 | Bounded integer factor search | Both backends on integers 1 through 1,024; 756 degree splits and larger examples |
 | Characteristic-3 normalization | Two exact rational-map translations and signed points |
 | Independently reconstructed rational dual maps | 24 maps, all 1,380 rational points, 127 cofactor values and 88 partial-dual identities |
-| Actual extension working field | 12 inverse checks over $\mathbb F_{25}$, including non-$\mathbb F_5$ and characteristic-primary targets |
+| Actual extension working field | 12 inverse checks over $`\mathbb F_{25}`$, including targets outside $`\mathbb F_5`$ and targets of characteristic-power order |
 
-`r13_audit/dual_group_check.py` reconstructs the dual by solving the polynomial identity $\widehat\phi\circ\phi=[B]$, determines its ordinate from the differential multiplier, and checks every rational point on the small test curves. `r13_audit/extension_group_check.py` uses the actual $q=25$ Frobenius. A degree-14 division-point field is used only as an independent oracle in the latter test.
+`r13_audit/dual_group_check.py` reconstructs the dual by solving the polynomial identity $`\widehat\phi\circ\phi=[B]`$, determines its ordinate from the differential multiplier, and checks every rational point on the small test curves. `r13_audit/extension_group_check.py` uses the actual $`q=25`$ Frobenius. A degree-14 division-point field is used only as an independent oracle in the latter test.
 
-The preceding quotient and branch sources remain unchanged in the archive. Their exact rational maps and degree-$B^2$ division fibers are **verification methods**, not implementations of the polynomial-time high-dimensional subroutine in the finite-field theorem. Running these tests does not measure that theorem's asymptotic runtime. For the implemented general-field evaluator and its earlier native measurements, see [the existing program](factor_descent/README.md).
+The preceding quotient and branch sources remain unchanged in the archive. Their exact rational maps and division fibers of degree $`B^2`$ are **verification methods**, not implementations of the polynomial-time high-dimensional subroutine in the finite-field theorem. Running these tests does not measure that theorem's asymptotic runtime. For the implemented general-field evaluator and its earlier native measurements, see [the existing program](factor_descent/README.md).
 
 The [current proof](selected-root-isogenies.md) specifies the exact inputs and outputs, field assumptions, and the source of every complexity component. The [literature assessment](PRIOR_ART.md) distinguishes inherited algorithms from the proposed contributions.
