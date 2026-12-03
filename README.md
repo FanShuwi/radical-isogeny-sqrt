@@ -22,7 +22,7 @@ $$
 G=\gcd(N,q-1),\qquad R=P^+(G),\qquad P^+(1)=1.
 $$
 
-Combining calibrated descent with Robert's efficient isogeny representations gives an expected $(1+\sqrt R)(\log q)^{O(1)}$ **bit-operation** bound for the same complete signed output. This includes point counting and integer preprocessing; the residual degree need not be factored. The proof also obtains $NG\mid\#E(k)$ and $G\le\sqrt q+1$, hence a uniform $q^{1/4}(\log q)^{O(1)}$ bound on valid rational-root inputs. When $G=1$ the bound is polynomial in $\log q$.
+Combining calibrated descent with Robert's efficient isogeny representations gives an expected $(1+\sqrt R)(\log q)^{O(1)}$ **bit-operation** bound for the same complete signed output. This includes point counting and integer preprocessing; the residual degree need not be factored. The proof also obtains $NG\mid\lvert E(k)\rvert$ and $G\le\sqrt q+1$, hence a uniform $q^{1/4}(\log q)^{O(1)}$ bound on valid rational-root inputs. When $G=1$ the bound is polynomial in $\log q$.
 
 The polynomial-time horizontal-isogeny machinery is established work of Robert and Page–Robert. The [claim-by-claim comparison](PRIOR_ART.md) explains the overlap and the proposed additional branch-preserving reduction. The general high-dimensional splitting subroutine is cited, **not implemented or benchmarked here**. Its polynomial exponents can be large. The existing native timings above concern the square-root evaluator, not this finite-field theorem.
 
