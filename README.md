@@ -30,6 +30,12 @@ The polynomial-time horizontal-isogeny machinery is established work of Robert a
 
 [Current proof](selected-root-isogenies.md) · [Literature assessment](PRIOR_ART.md) · [Reproduction guide and source archive](REPRODUCE.md)
 
+## A maximal supersingular family
+
+[Theorem 6 at discriminant −20](cm20.md) treats every marked line for $`\ell>5`$ dividing $`p+1`$ on the specified maximal models over $`\mathbb F_{p^2}`$. Two maps found from the input and an absolute normalization recover the signed branch even at $`v_\ell(p+1)=1`$. The [synthetic checker](check_cm20.py) compares 1,656 outputs with the direct formulas.
+
+**判别式 −20 特例。** 规范商、指定根对应的带符号点、下一步 Tate 参数和坐标变换均可求出，无需有理分点。这一特例的期望位复杂度在 $`p=\ell^{O(1)}`$ 时为 $`\ell^{o(1)}`$。
+
 ## Research contributions
 
 The initial prompt asked OpenAI’s GPT-6.2 Astra to explore a problem involving elliptic curve isogenies. Astra developed the algorithm, drafted the proof, and wrote the code and tests. The repository includes a checker that compares the results with termwise evaluation and direct Vélu computations.
