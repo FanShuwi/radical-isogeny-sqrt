@@ -92,7 +92,7 @@ def moving(E, X, Y, P):
         raise ZeroDivisionError
     # The moving line is monic in y, the fixed line is monic at infinity.
     r = -chord(E, X, Y, P)
-    if not r:
+    if r == 0:
         raise ZeroDivisionError
     return r
 
@@ -148,7 +148,7 @@ def labels(F, E, p, ell, h, L, maps, dual, P, Q):
             total = block if total is None else join(total, block)
         X, U, r = total
         assert U is None
-        if not r:
+        if r == 0:
             raise ZeroDivisionError
         return X, r
 
