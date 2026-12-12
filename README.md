@@ -36,6 +36,12 @@ The polynomial-time horizontal-isogeny machinery is established work of Robert a
 
 **判别式 −20 特例。** 规范商、指定根对应的带符号点、下一步 Tate 参数和坐标变换均可求出，无需有理分点。这一特例的期望位复杂度在 $`p=\ell^{O(1)}`$ 时为 $`\ell^{o(1)}`$。
 
+## Supersingular curves with a small endomorphism
+
+For maximal or minimal curves over $`\mathbb F_{p^2}`$ with $`p>3`$, a [separate research note](small-endomorphisms.md) finds a pair of maps from the curve itself. If $`N\mid p\pm1`$ with the matching sign, $`p=N^{O(1)}`$ and a non-integer endomorphism of degree $`N^{o(1)}`$ exists, the full selected step takes expected $`N^{o(1)}`$ bit operations. The [synthetic checker](check_small_endomorphisms.py) compares 46,536 signed outputs with direct formulas. The asymptotic high-dimensional algorithms are theoretical.
+
+**超奇异特例。** 对上述小自同态族，搜索映射的成本已计入。素数次数下，三维代数也能处理所有核，包括公共特征线。无需输入点在工作域内有有理分点。
+
 ## Research contributions
 
 The initial prompt asked OpenAI’s GPT-6.2 Astra to explore a problem involving elliptic curve isogenies. Astra developed the algorithm, drafted the proof, and wrote the code and tests. The repository includes a checker that compares the results with termwise evaluation and direct Vélu computations.
