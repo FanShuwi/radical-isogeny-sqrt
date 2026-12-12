@@ -42,6 +42,12 @@ For maximal or minimal curves over $`\mathbb F_{p^2}`$ with $`p>3`$, a [separate
 
 **超奇异特例。** 对上述小自同态族，搜索映射的成本已计入。素数次数下，三维代数也能处理所有核，包括公共特征线。无需输入点在工作域内有有理分点。
 
+## Represented quotients and ordinary curves
+
+A [follow-up note](represented-quotients.md) recovers absolute labels in even and odd degree from a signed efficient quotient representation. It also constructs the map from an ordinary marked curve when the odd part of the quotient preserves the endomorphism order. For $`q=p,p^2`$, $`p>3`$ and $`q=N^{O(1)}`$, this gives expected $`N^{o(1)}`$ bit cost on that class with the root supplied. The [synthetic checks](check_represented.py) separate 298 curve-input outputs from 314 supplied-map outputs.
+
+**指定根与普通曲线。** 已知可在扩域上带符号求值的高效商映射时，四分公式可恢复绝对根标签。对普通曲线，若指定核的奇数部分保持自同态环，算法还能从输入构造商映射。惰性素数次数的一般首次求商仍未解决。
+
 ## Research contributions
 
 The initial prompt asked OpenAI’s GPT-6.2 Astra to explore a problem involving elliptic curve isogenies. Astra developed the algorithm, drafted the proof, and wrote the code and tests. The repository includes a checker that compares the results with termwise evaluation and direct Vélu computations.
